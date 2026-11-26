@@ -10,5 +10,9 @@
   "alias": "tankdoktor.de",
   "video": true,
   "mark": "zapf",
-  "canonical": "https://tankdoktor.de/"
+  "canonical": "https://tankdoktor.de/",
+  "street": "Am Alten Kaninsberg 12",
+  "city": "52146 Würselen",
+  "officeTel": "+4924054298280",
+  "officeNum": "02405 429 82 80"
 }

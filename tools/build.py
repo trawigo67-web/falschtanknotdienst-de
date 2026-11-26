@@ -101,29 +101,40 @@ def build(cfg, mode, out):
         "STREET": cfg["street"], "CITY": cfg["city"],
         "OFFICE_TEL": cfg["officeTel"], "OFFICE_NUM": cfg["officeNum"], "EMAIL": cfg["email"],
     }
+    pw = cfg.get("partners", {}).get("west", {})
+    rep.update({"P_WEST_COMPANY": pw.get("company", ""), "P_WEST_OWNER": pw.get("owner", ""),
+                "P_WEST_STREET": pw.get("street", ""), "P_WEST_CITY": pw.get("city", "")})
     if not rep["ALIAS"]:  # ohne zweite Adresse entfällt der Hinweis
         page = re.sub(r'<span data-i18n="footer\.alias">.*?</span> ', "", page)
         page = re.sub(r'\n\s*"footer\.alias": "[^"]*",', "", page)
     faq = re.findall(r'<summary><span data-i18n="faq\.q\d+">(.*?)</span>.*?</summary>\s*<p data-i18n="faq\.a\d+">(.*?)</p>', page, re.S)
+    def postal(street, city):
+        return {"@type": "PostalAddress", "streetAddress": street, "postalCode": city.split(" ")[0],
+                "addressLocality": city.split(" ", 1)[1], "addressCountry": "DE"}
+    hours = {"@type": "OpeningHoursSpecification",
+             "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "00:00", "closes": "23:59"}
+    def channel(reg, area):
+        return {"@type": "ServiceChannel", "servicePhone": {"@type": "ContactPoint", "telephone": cfg["regions"][reg]["tel"],
+                "contactType": "emergency", "areaServed": area, "availableLanguage": ["de", "en", "tr"], "hoursAvailable": hours}}
     ld = [{
-        "@context": "https://schema.org", "@type": "AutomotiveBusiness",
-        "name": display, "description": "Mobiler Abpumpservice bei Falschbetankung: Benzin im Diesel, Diesel im Benziner, AdBlue.",
-        "url": canon, "telephone": cfg["regions"]["west"]["tel"], "priceRange": "ab %s €" % cfg["price"]["car"],
-        "logo": url + "brand/%s/icon-512.png" % theme, "image": url + "brand/%s/og.png" % theme,
-        "address": {"@type": "PostalAddress", "streetAddress": cfg["street"], "postalCode": cfg["city"].split(" ")[0],
-                    "addressLocality": cfg["city"].split(" ", 1)[1], "addressCountry": "DE"},
+        # Betreiber der Website vermittelt (broker), den Einsatz führt der Partnerbetrieb aus (provider)
+        "@context": "https://schema.org", "@type": "Service",
+        "name": display, "serviceType": "Abpumpen bei Falschbetankung",
+        "description": "Vermittlung von mobilem Abpumpservice bei Falschbetankung (Benzin im Diesel, Diesel im Benziner, AdBlue). Den Einsatz führt ein Partnerbetrieb in der Region aus.",
+        "url": canon, "image": url + "brand/%s/og.png" % theme,
         "areaServed": ["Nordrhein-Westfalen", "Hessen", "Rheinland-Pfalz", "Bayern", "Frankfurt am Main", "Rhein-Main-Gebiet"],
-        "sameAs": [v for v in cfg.get("reviews", {}).values()],
-        "knowsAbout": ["Falschbetankung", "Benzin im Diesel", "Diesel im Benziner", "AdBlue im Dieseltank", "Kraftstoff abpumpen"],
-        "openingHoursSpecification": {"@type": "OpeningHoursSpecification",
-            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "00:00", "closes": "23:59"},
-        "contactPoint": [
-            {"@type": "ContactPoint", "telephone": cfg["regions"]["west"]["tel"], "contactType": "emergency", "areaServed": ["DE-NW", "DE-HE", "DE-RP"], "availableLanguage": ["de", "en", "tr"]},
-            {"@type": "ContactPoint", "telephone": cfg["regions"]["rm"]["tel"], "contactType": "emergency", "areaServed": ["DE-HE", "DE-RP"], "availableLanguage": ["de", "en", "tr"]},
-            {"@type": "ContactPoint", "telephone": cfg["regions"]["by"]["tel"], "contactType": "emergency", "areaServed": "DE-BY", "availableLanguage": ["de", "en", "tr"]},
-        ],
-    }, {"@context": "https://schema.org", "@type": "FAQPage",
-        "mainEntity": [{"@type": "Question", "name": strip(q), "acceptedAnswer": {"@type": "Answer", "text": strip(a)}} for q, a in faq]}]
+        "offers": {"@type": "Offer", "priceSpecification": {"@type": "PriceSpecification", "minPrice": cfg["price"]["car"], "priceCurrency": "EUR"}},
+        "hoursAvailable": hours,
+        "broker": {"@type": "Organization", "name": cfg["company"], "address": postal(cfg["street"], cfg["city"]),
+                   "telephone": cfg["officeTel"], "email": cfg["email"], "logo": url + "brand/%s/icon-512.png" % theme},
+        "availableChannel": [channel("west", ["DE-NW", "DE-HE", "DE-RP"]), channel("rm", ["DE-HE", "DE-RP"]), channel("by", "DE-BY")],
+    }]
+    if pw.get("company"):
+        ld[0]["provider"] = {"@type": "AutomotiveBusiness", "name": pw["company"], "address": postal(pw["street"], pw["city"]),
+                             "areaServed": ["Nordrhein-Westfalen", "Hessen", "Rheinland-Pfalz"],
+                             "sameAs": [cfg["reviews"]["west"]] if cfg.get("reviews", {}).get("west") else []}
+    ld.append({"@context": "https://schema.org", "@type": "FAQPage",
+        "mainEntity": [{"@type": "Question", "name": strip(q), "acceptedAnswer": {"@type": "Answer", "text": strip(a)}} for q, a in faq]})
     rep["JSONLD"] = '<script type="application/ld+json">%s</script>' % json.dumps(ld, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     for k, v in rep.items():
         page = page.replace("{{%s}}" % k, v)
@@ -262,7 +273,7 @@ def build(cfg, mode, out):
         for k, v in rep.items():
             nf = nf.replace("{{%s}}" % k, v)
         (out / "404.html").write_text(nf, encoding="utf-8")
-        (out / "README.md").write_text("# %s\n\nWebsite %s (Abpumpservice bei Falschbetankung, IG-Trade24 Germany).\nStatische Seite, veröffentlicht über GitHub Pages. Die Dateien in diesem Zweig sind das fertige Ergebnis. Quelltexte und Build-Skripte liegen im Zweig `quelle` des Repositorys falschtanknotdienst-de.\n" % (cfg["domain"], cfg["domain"]), encoding="utf-8")
+        (out / "README.md").write_text("# %s\n\nWebsite %s (Vermittlung von Abpumpservice bei Falschbetankung; Betreiber Bukalemun Studios, Einsätze durch Partnerbetriebe).\nStatische Seite, veröffentlicht über GitHub Pages. Die Dateien in diesem Zweig sind das fertige Ergebnis. Quelltexte und Build-Skripte liegen im Zweig `quelle` des Repositorys falschtanknotdienst-de.\n" % (cfg["domain"], cfg["domain"]), encoding="utf-8")
     print("ok", mode, out, "%d KB" % (len(page.encode("utf-8")) // 1024), "| FAQ:", len(faq), "| i18n-Keys:", len(keys))
 
 if __name__ == "__main__":
