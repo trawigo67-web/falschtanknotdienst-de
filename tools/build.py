@@ -100,6 +100,7 @@ def build(cfg, mode, out):
         "COMPANY": cfg["company"], "COMPANY_SHORT": cfg["companyShort"], "OWNER": cfg["owner"],
         "STREET": cfg["street"], "CITY": cfg["city"],
         "OFFICE_TEL": cfg["officeTel"], "OFFICE_NUM": cfg["officeNum"], "EMAIL": cfg["email"],
+        "MOBILE_TEL": cfg.get("mobileTel", cfg["officeTel"]), "MOBILE_NUM": cfg.get("mobileNum", cfg["officeNum"]),
     }
     pw = cfg.get("partners", {}).get("west", {})
     rep.update({"P_WEST_COMPANY": pw.get("company", ""), "P_WEST_OWNER": pw.get("owner", ""),
