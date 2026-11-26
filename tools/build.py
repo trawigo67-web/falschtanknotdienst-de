@@ -263,13 +263,16 @@ def build(cfg, mode, out):
         if canon_base == url:
             (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s</urlset>\n'
                 % "".join("  <url><loc>%s</loc></url>\n" % u for u in urls), encoding="utf-8")
-        else:  # Zweitadresse: verweist per Canonical auf die Hauptadresse, deshalb nur die Startseite
-            (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>%s</loc></url>\n</urlset>\n' % url, encoding="utf-8")
+        else:  # Zweitadresse: verweist per Canonical auf die Hauptadresse, deshalb keine eigene Sitemap
+            # (eine Sitemap mit der eigenen Startseite widerspricht dem Canonical; Google wählte sonst diese Adresse als Hauptseite)
+            sm = out / "sitemap.xml"
+            if sm.exists():
+                sm.unlink()
     if mode == "site":
         (out / "CNAME").write_text(cfg["domain"] + "\n", encoding="utf-8")
         (out / ".nojekyll").write_text("", encoding="utf-8")
         (out / "theme.txt").write_text(theme + "\n", encoding="utf-8")
-        (out / "robots.txt").write_text("User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: %ssitemap.xml\n" % url, encoding="utf-8")
+        (out / "robots.txt").write_text("User-agent: *\nAllow: /\nDisallow: /admin/\n" + ("\nSitemap: %ssitemap.xml\n" % url if canon_base == url else ""), encoding="utf-8")
         nf = (ROOT / "src/404.html").read_text(encoding="utf-8")
         for k, v in rep.items():
             nf = nf.replace("{{%s}}" % k, v)
