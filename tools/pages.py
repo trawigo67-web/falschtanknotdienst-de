@@ -133,7 +133,7 @@ an der nächsten sicheren Stelle anhalten, Motor abstellen, nicht erneut starten
 </ul>
 <p>Transporter, Motorrad oder ein anderes Fahrzeug? Den Preis erfahren Sie ebenfalls direkt am Telefon.</p>
 <h2>Wer die Kosten trägt</h2>
-<p>Meist der Fahrer selbst: Die Kfz-Versicherung zahlt bei einer Falschbetankung in der Regel nicht. Manche Schutzbriefe und Kaskoverträge übernehmen einen Teil. Sie erhalten von uns eine Rechnung, die Sie einreichen können. Mehr dazu: <a href="/versicherung/">Zahlt die Versicherung?</a></p>
+<p>Meist der Fahrer selbst: Die Kfz-Versicherung zahlt bei einer Falschbetankung in der Regel nicht. Manche Schutzbriefe und Kaskoverträge übernehmen einen Teil. Sie erhalten eine Rechnung, die Sie einreichen können. Mehr dazu: <a href="/versicherung/">Zahlt die Versicherung?</a></p>
 <h2>Warum Abpumpen sich lohnt</h2>
 <p>Läuft der Motor mit dem falschen Kraftstoff, kann ein Schaden am Einspritzsystem entstehen, der mehrere tausend Euro kostet. Abpumpen, solange das Gemisch nur im Tank ist, ist dagegen günstig.</p>
 <h2>So bezahlen Sie</h2>
@@ -150,7 +150,7 @@ an der nächsten sicheren Stelle anhalten, Motor abstellen, nicht erneut starten
 <ul>
 <li><strong>Kfz-Haftpflicht:</strong> Sie zahlt für Schäden, die Sie anderen zufügen, nicht für Ihr eigenes Auto. Für das Abpumpen oder eine Reparatur am eigenen Fahrzeug ist sie in der Regel nicht zuständig.</li>
 <li><strong>Vollkasko:</strong> Viele Bedingungen schließen sogenannte Betriebs- oder Bedienungsschäden aus, und dazu zählt eine Falschbetankung meist. Ein Blick in Ihre Vertragsbedingungen lohnt sich trotzdem.</li>
-<li><strong>Teilkasko:</strong> Das Oberlandesgericht Düsseldorf hat 2008 in einem Einzelfall Teilkasko-Schutz für einen Falschbetankungsschaden zugesprochen (Az. I-4 U 12/08). Daraus folgt kein Anspruch für jeden Vertrag; es kommt auf die Bedingungen an.</li>
+<li><strong>Teilkasko:</strong> Das Oberlandesgericht Düsseldorf hat 2008 entschieden (Az. I-4 U 12/08): Der Motorschaden durch das Falschtanken selbst war nicht versichert. Weil das Auto danach in Brand geriet, musste die Teilkasko den Brandschaden aber zahlen. Daraus folgt kein Anspruch für jeden Vertrag; es kommt auf den Einzelfall und die Bedingungen an.</li>
 <li><strong>Schutzbrief und Automobilclub:</strong> Je nach Tarif werden Pannenhilfe oder Abschleppen übernommen. Das Abpumpen selbst oder Schäden am Kraftstoffsystem sind damit nicht automatisch abgedeckt. Fragen Sie im Zweifel kurz bei Ihrem Anbieter nach.</li>
 </ul>
 <h2>Wenn die Tankstelle schuld sein könnte</h2>
@@ -160,7 +160,7 @@ an der nächsten sicheren Stelle anhalten, Motor abstellen, nicht erneut starten
 <li>Kassenbon mit Kraftstoffsorte und Menge</li>
 <li>Fotos von Zapfsäule und Tankklappe</li>
 <li>ob der Motor gelaufen ist und wie weit Sie gefahren sind</li>
-<li>unsere Rechnung über das Abpumpen</li>
+<li>die Rechnung über das Abpumpen</li>
 </ol>
 <p>Wir sind kein Versicherungsberater. Was Ihr Vertrag abdeckt, kann nur Ihre Versicherung verbindlich sagen.</p>
 <p>Mehr dazu: <a href="/kosten/">Was das Abpumpen kostet</a> · <a href="/falsch-getankt/">Was Sie jetzt tun sollten</a></p>
