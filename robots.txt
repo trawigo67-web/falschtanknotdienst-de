@@ -1,5 +1,3 @@
 User-agent: *
 Allow: /
 Disallow: /admin/
-
-Sitemap: https://falschtanknotdienst.de/sitemap.xml
