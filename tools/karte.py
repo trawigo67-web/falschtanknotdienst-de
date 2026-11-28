@@ -15,8 +15,8 @@ LON0, LAT1, W = 5.72, 55.12, 300.0
 SPAN_KM = (15.12 - LON0) * KX   # Breite der Karte in Kilometern
 K = W / SPAN_KM                 # Einheiten je Kilometer
 H = round((LAT1 - 47.22) * KY * K)
-WEST, BY = ("NW", "HE", "RP"), ("BY",)
-CITIES = [("Köln", 50.938, 6.960, "r"), ("Dortmund", 51.514, 7.465, "r"), ("Nürnberg", 49.452, 11.077, "r"), ("München", 48.137, 11.575, "r")]
+WEST, BY = ("NW",), ()
+CITIES = [("Köln", 50.938, 6.960, "r"), ("Würselen", 50.820, 6.126, "b")]
 
 
 def xy(lon, lat):
@@ -74,14 +74,17 @@ def main():
     fx, fy = xy(8.682, 50.111)
     body = ['<g class="m-o"><path d="%s"/></g>' % path([r for c in others for r in rings[c]])]
     body.append('<g class="m-w">%s</g>' % "".join('<path d="%s"/>' % path(rings[c]) for c in WEST))
-    body.append('<g class="m-zr">%s</g>' % "".join('<circle cx="%.1f" cy="%.1f" r="%.1f"/>' % (x, y, r + 1.6) for x, y, r in zones))
-    body.append('<g class="m-z">%s</g>' % "".join('<circle cx="%.1f" cy="%.1f" r="%.1f"/>' % z for z in zones))
-    body.append('<g class="m-b"><path d="%s"/></g>' % path(rings["BY"]))
-    dots, labels = [], ['<text class="m-tz" x="%.1f" y="%.1f" text-anchor="middle">Frankfurt</text>' % (fx, fy + 3.6)]
+    if zones:
+        body.append('<g class="m-zr">%s</g>' % "".join('<circle cx="%.1f" cy="%.1f" r="%.1f"/>' % (x, y, r + 1.6) for x, y, r in zones))
+        body.append('<g class="m-z">%s</g>' % "".join('<circle cx="%.1f" cy="%.1f" r="%.1f"/>' % z for z in zones))
+    dots, labels = [], []
     for name, lat, lon, side in CITIES:
         x, y = xy(lon, lat)
         dots.append('<circle cx="%.1f" cy="%.1f" r="2.7"/>' % (x, y))
-        labels.append('<text x="%.1f" y="%.1f">%s</text>' % (x + 6, y + 3.7, name))
+        if side == "b":   # Beschriftung unter dem Punkt (Würselen liegt am Kartenrand)
+            labels.append('<text x="%.1f" y="%.1f">%s</text>' % (x - 3, y + 13.5, name))
+        else:
+            labels.append('<text x="%.1f" y="%.1f">%s</text>' % (x + 6, y + 3.7, name))
     body.append('<g class="m-c">%s</g><g class="m-t">%s</g>' % ("".join(dots), "".join(labels)))
     svg = '<svg class="map-svg" viewBox="0 0 %d %d" aria-hidden="true" focusable="false">%s</svg>\n' % (W, H, "".join(body))
     OUT.write_text(svg, encoding="utf-8")

@@ -1,7 +1,7 @@
-"""Unterseiten für die Google-Suche: Ratgeber zu den Fällen, Kosten und die drei Einsatzgebiete.
+"""Unterseiten für die Google-Suche: Ratgeber zu den Fällen, Kosten und das Einsatzgebiet (Köln, Würselen, NRW).
 
 Jede Seite ist eine eigene Adresse mit eigenem Titel, eigener Beschreibung und echtem Inhalt, der ohne JavaScript
-lesbar ist. Die Einsatzgebiete entsprechen den drei Teams mit eigener Nummer (keine Städteseiten nur mit
+lesbar ist. Ortsseiten gibt es nur für Köln und Würselen, jede mit eigenem Inhalt zum Ort (keine Städteseiten nur mit
 ausgetauschtem Ortsnamen: Google wertet das als Brückenseiten).
 Fakten zu Sofortmaßnahmen, Fällen und Versicherung: ADAC-Ratgeber „Falsch getankt?“ (Stand November 2026).
 """
@@ -12,19 +12,14 @@ E = htmlmod.escape
 
 
 def call_box(cfg, only=None):
-    rows = []
-    for key, label in (("west", "NRW, Hessen, Rheinland-Pfalz"), ("rm", "Frankfurt und Rhein-Main"), ("by", "Bayern")):
-        if only and key not in only:
-            continue
-        r = cfg["regions"][key]
-        rows.append('<a class="pg-call" href="tel:%s"><span class="pg-call-l">Jetzt anrufen</span><span class="pg-call-n">%s</span>'
-                    '<span class="pg-call-w">%s</span></a>' % (r["tel"], E(r["num"]), E(label)))
-    return '<div class="pg-calls">%s</div>' % "".join(rows)
+    r = cfg["regions"]["west"]
+    return ('<div class="pg-calls"><a class="pg-call" href="tel:%s"><span class="pg-call-l">Jetzt anrufen</span><span class="pg-call-n">%s</span>'
+            '<span class="pg-call-w">%s</span></a></div>' % (r["tel"], E(r["num"]), E("Köln, Würselen und ganz NRW · rund um die Uhr")))
 
 
 def pages(cfg):
     car, camper = cfg["price"]["car"], cfg["price"]["camper"]
-    W, R, B = (cfg["regions"][k]["num"] for k in ("west", "rm", "by"))
+    W = cfg["regions"]["west"]["num"]
     first = """<div class="pg-alert"><strong>Motor aus lassen.</strong> Nicht starten, die Zündung nicht einschalten. Sind Sie schon gefahren:
 an der nächsten sicheren Stelle anhalten, Motor abstellen, nicht erneut starten.</div>"""
     P = []
@@ -225,57 +220,59 @@ an der nächsten sicheren Stelle anhalten, Motor abstellen, nicht erneut starten
 <p>Mehr dazu: <a href="/mietwagen-firmenwagen/">Firmen- und Leasingfahrzeuge</a> · <a href="/kosten/">Kosten</a></p>
 """))
 
-    regions = [
-        dict(key="west", slug="einsatzgebiet/nrw-hessen-rheinland-pfalz", short="NRW, Hessen, Rheinland-Pfalz",
-             h1="Falsch getankt in NRW, Hessen oder Rheinland-Pfalz",
-             title="Falsch getankt in NRW, Hessen oder RLP? | {brand}",
-             desc="Abpumpservice bei Falschbetankung in NRW, Hessen und Rheinland-Pfalz: rund um die Uhr unter %s, Festpreis vorab, direkt vor Ort." % W,
-             places="Köln, Düsseldorf, Dortmund, Essen, Duisburg, Bochum, Wuppertal, Bonn, Gelsenkirchen, Mönchengladbach, Aachen, Krefeld, Leverkusen und Solingen sowie die Orte dazwischen, dazu Hessen und Rheinland-Pfalz außerhalb des Rhein-Main-Gebiets.",
-             area=["Nordrhein-Westfalen", "Hessen", "Rheinland-Pfalz"],
-             note="Für Frankfurt und das Rhein-Main-Gebiet gibt es ein eigenes Team mit eigener Nummer: <a href=\"/einsatzgebiet/frankfurt-rhein-main/\">Rhein-Main</a>."),
-        dict(key="rm", slug="einsatzgebiet/frankfurt-rhein-main", short="Frankfurt und Rhein-Main",
-             h1="Falsch getankt in Frankfurt und Rhein-Main",
-             title="Falsch getankt in Frankfurt/Rhein-Main? | {brand}",
-             desc="Abpumpservice bei Falschbetankung in Frankfurt, Offenbach, Darmstadt, Wiesbaden, Mainz und Umgebung: eigenes Team, rund um die Uhr unter %s." % R,
-             places="Frankfurt am Main, Offenbach, Darmstadt, Wiesbaden, Mainz, Hanau, Bad Homburg, Rüsselsheim, Friedberg, Gießen, Wetzlar, Limburg, Bensheim und Worms. Dazu der weitere Umkreis bis etwa 100 Kilometer, zum Beispiel Mannheim, Ludwigshafen, Heidelberg, Marburg, Fulda und Koblenz.",
-             area=["Frankfurt am Main", "Rhein-Main-Gebiet", "Hessen", "Rheinland-Pfalz"],
-             note="Für das Rhein-Main-Gebiet ist ein eigenes Team mit eigener Nummer unterwegs."),
-        dict(key="by", slug="einsatzgebiet/bayern", short="Bayern",
-             h1="Falsch getankt in Bayern",
-             title="Falsch getankt in Bayern? Abpumpen vor Ort | {brand}",
-             desc="Abpumpservice bei Falschbetankung in Bayern: München, Nürnberg, Augsburg, Regensburg und entlang der Autobahnen. Rund um die Uhr unter %s." % B,
-             places="München, Nürnberg, Augsburg, Regensburg, Ingolstadt, Würzburg, Fürth, Erlangen, Bamberg, Bayreuth, Landshut, Rosenheim, Kempten und Passau. Auch entlang der A3, A8, A9, A93 und A99.",
-             area=["Bayern"],
-             note="In Bayern fährt unser fester Servicepartner."),
-    ]
-    for r in regions:
-        r.update(lead="Sie stehen mit falschem Kraftstoff im Tank und suchen einen Abpumpservice in der Nähe? Lassen Sie den Motor aus und rufen Sie an. Hier erreichen Sie das zuständige Notdienst-Team direkt.",
-                 calls=[r["key"]], service_area=r["area"],
-                 body=first + """
-<h2>Hier sind wir unterwegs</h2>
-<p>%s</p>
-<p>%s</p>
-<h2>So läuft der Einsatz</h2>
+    steps = """<h2>So läuft der Einsatz</h2>
 <ol>
 <li>Sie rufen an und sagen, wo Sie stehen, welches Fahrzeug und welcher Kraftstoff.</li>
 <li>Sie erfahren den Festpreis und wann wir bei Ihnen sind, bevor wir losfahren.</li>
-<li>Wir pumpen direkt vor Ort ab, an der Tankstelle, auf dem Parkplatz oder vor Ihrer Haustür, spülen und füllen richtigen Kraftstoff auf.</li>
+<li>Wir pumpen direkt vor Ort ab, spülen und füllen richtigen Kraftstoff auf.</li>
 <li>Sie bezahlen vor Ort und bekommen eine Rechnung.</li>
-</ol>
-<p>Mehr dazu: <a href="/falsch-getankt/">Was Sie jetzt tun sollten</a> · <a href="/kosten/">Kosten</a></p>
-""" % (E(r["places"]), r["note"]))
-        P.append(r)
+</ol>"""
+    P.append(dict(key="west", slug="einsatzgebiet/koeln", short="Köln",
+        h1="Falsch getankt in Köln",
+        title="Falsch getankt in Köln? Tank abpumpen vor Ort, 24/7 | {brand}",
+        desc="Falsch getankt in Köln: Motor aus lassen und anrufen. Wir pumpen in allen Stadtbezirken und im Umland direkt vor Ort ab, rund um die Uhr unter %s. Festpreis vorab." % W,
+        lead="Sie stehen in Köln mit dem falschen Kraftstoff im Tank? Lassen Sie den Motor aus und rufen Sie an. Wir kommen zur Tankstelle, auf den Parkplatz oder vor Ihre Haustür.",
+        calls=["west"], service_area=["Köln", "Leverkusen", "Bergisch Gladbach", "Hürth", "Frechen", "Bonn"],
+        body=first + """
+<h2>In ganz Köln unterwegs</h2>
+<p>Wir kommen in alle neun Kölner Stadtbezirke: Innenstadt, Rodenkirchen, Lindenthal, Ehrenfeld, Nippes, Chorweiler, Porz, Kalk und Mülheim. Dazu ins Umland, zum Beispiel nach Leverkusen, Bergisch Gladbach, Hürth, Frechen, Pulheim, Brühl, Wesseling, Troisdorf und Bonn.</p>
+<h2>An der Tankstelle</h2>
+<p>Sagen Sie dem Personal Bescheid, dass Sie falsch getankt haben. Muss das Auto aus dem Weg, schieben Sie es mit Helfern auf einen Parkplatz, ohne den Motor zu starten. Dort pumpen wir ab.</p>
+<h2>Auf der Autobahn rund um Köln</h2>
+<p>Auf dem Kölner Autobahnring (A1, A3, A4) und auf Strecken wie der A57 oder der A555 geht Ihre Sicherheit vor: Warnblinker an, Warnweste anziehen, hinter die Schutzplanke gehen. Steht das Fahrzeug gefährlich, rufen Sie die Polizei unter 110. Auf Rastplätzen, Autohöfen und an Tankstellen pumpen wir direkt vor Ort ab.</p>
+""" + steps + """
+<p>Mehr dazu: <a href="/falsch-getankt/">Was Sie jetzt tun sollten</a> · <a href="/kosten/">Kosten</a> · <a href="/einsatzgebiet/wuerselen/">Falsch getankt in Würselen</a></p>
+"""))
+
+    P.append(dict(key="west", slug="einsatzgebiet/wuerselen", short="Würselen",
+        h1="Falsch getankt in Würselen",
+        title="Falsch getankt in Würselen oder Aachen? Abpumpen vor Ort | {brand}",
+        desc="Falsch getankt in Würselen, Aachen oder Umgebung: Motor aus lassen und anrufen. Wir pumpen den Tank direkt vor Ort ab, rund um die Uhr unter %s. Festpreis vorab." % W,
+        lead="Sie stehen in Würselen oder in der Nähe mit dem falschen Kraftstoff im Tank? Lassen Sie den Motor aus und rufen Sie an. Wir kommen zu Ihnen, pumpen ab und füllen richtigen Kraftstoff auf.",
+        calls=["west"], service_area=["Würselen", "Aachen", "Herzogenrath", "Alsdorf", "Eschweiler", "Stolberg"],
+        body=first + """
+<h2>Würselen und die StädteRegion Aachen</h2>
+<p>Wir kommen nach Würselen, auch nach Broichweiden und Bardenberg, und in die Nachbarorte: Aachen, Herzogenrath, Alsdorf, Baesweiler, Eschweiler und Stolberg. Auch Übach-Palenberg und Düren liegen in unserem Einsatzgebiet.</p>
+<h2>Rund um das Autobahnkreuz Aachen</h2>
+<p>Würselen liegt nahe am Autobahnkreuz Aachen, wo sich A4 und A44 treffen. Sind Sie nach dem Tanken schon losgefahren: an der nächsten sicheren Stelle anhalten, Motor aus, Warnblinker an, Warnweste anziehen und hinter die Schutzplanke gehen. Auf Rastplätzen, Autohöfen und an Tankstellen pumpen wir direkt vor Ort ab.</p>
+<h2>Mit Kennzeichen aus den Niederlanden oder Belgien</h2>
+<p>Sie kommen über die Grenze und haben in Deutschland falsch getankt? Kein Problem: Wir helfen jedem Fahrzeug in unserem Einsatzgebiet, egal woher es kommt. Den Festpreis erfahren Sie am Telefon, bevor wir losfahren.</p>
+""" + steps + """
+<p>Mehr dazu: <a href="/falsch-getankt/">Was Sie jetzt tun sollten</a> · <a href="/kosten/">Kosten</a> · <a href="/einsatzgebiet/koeln/">Falsch getankt in Köln</a></p>
+"""))
 
     P.append(dict(slug="einsatzgebiet", short="Einsatzgebiet",
-        title="Einsatzgebiet: NRW, Hessen, RLP, Bayern | {brand}",
-        desc="Drei Teams, drei Nummern: NRW, Hessen und Rheinland-Pfalz; Frankfurt und Rhein-Main; Bayern. Rund um die Uhr Abpumpen bei Falschbetankung.",
+        title="Einsatzgebiet: Köln, Würselen und NRW | {brand}",
+        desc="Falsch getankt in Köln, Würselen oder anderswo in NRW? Wir pumpen rund um die Uhr direkt vor Ort ab. Eine Nummer: %s." % W,
         h1="Unser Einsatzgebiet",
-        lead="Drei Teams mit eigener Nummer. Rufen Sie das Team an, in dessen Gebiet Sie stehen. In einem anderen Bundesland? Rufen Sie trotzdem an, wir sagen Ihnen sofort, ob wir kommen können.",
+        lead="Wir sind in Köln, in Würselen und in ganz Nordrhein-Westfalen im Einsatz, rund um die Uhr unter einer Nummer. Sie stehen woanders? Rufen Sie trotzdem an, wir sagen Ihnen sofort, ob wir kommen können.",
         body="""<ul class="pg-cards">
-<li><a href="/einsatzgebiet/nrw-hessen-rheinland-pfalz/"><strong>NRW, Hessen, Rheinland-Pfalz</strong><span>%s</span></a></li>
-<li><a href="/einsatzgebiet/frankfurt-rhein-main/"><strong>Frankfurt und Rhein-Main</strong><span>%s</span></a></li>
-<li><a href="/einsatzgebiet/bayern/"><strong>Bayern</strong><span>%s</span></a></li>
-</ul>""" % (E(W), E(R), E(B))))
+<li><a href="/einsatzgebiet/koeln/"><strong>Köln</strong><span>Alle Stadtbezirke und das Umland, zum Beispiel Leverkusen, Bergisch Gladbach und Bonn</span></a></li>
+<li><a href="/einsatzgebiet/wuerselen/"><strong>Würselen</strong><span>Würselen, Aachen und die Nachbarorte der StädteRegion Aachen</span></a></li>
+</ul>
+<h2>Ganz Nordrhein-Westfalen</h2>
+<p>Auch in Düsseldorf, Dortmund, Essen, Duisburg, Bochum, Wuppertal, Gelsenkirchen, Mönchengladbach, Krefeld, Solingen und den Orten dazwischen sind wir für Sie da.</p>
+"""))
     return P
 
 
@@ -345,7 +342,7 @@ def render(cfg, p, base_css, theme, url, canon_base, display, brand_html, all_pa
     more = "".join('<li><a href="/%s/">%s</a></li>' % (q["slug"], E(q["short"])) for q in all_pages if q["slug"] != p["slug"])
     sticky_tel = cfg["regions"][p["calls"][0]]["tel"] if p.get("calls") else cfg["regions"]["west"]["tel"]
     sticky_num = cfg["regions"][p["calls"][0]]["num"] if p.get("calls") else cfg["regions"]["west"]["num"]
-    sticky_lbl = "Jetzt anrufen: %s" % sticky_num if p.get("calls") else "Anrufen (NRW, Hessen, RLP): %s" % sticky_num
+    sticky_lbl = "Jetzt anrufen: %s" % sticky_num
     return """<!DOCTYPE html>
 <html lang="de" data-theme="%(theme)s">
 <head>

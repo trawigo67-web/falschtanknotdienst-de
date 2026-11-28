@@ -1,7 +1,7 @@
 /* Sprachpaket Französisch. Wird nachgeladen, wenn die Sprache gewählt wird. */
 I18N.fr = {
   "meta.title": "Erreur de carburant ? Nous vidons le réservoir sur place",
-  "meta.desc": "De l'essence dans un diesel, du diesel dans une voiture essence ou de l'AdBlue au mauvais endroit ? Ne démarrez pas le moteur. Nous vidons votre réservoir sur place : 24 h/24, prix fixe annoncé à l'avance, en NRW, en Hesse, en Rhénanie-Palatinat et en Bavière.",
+  "meta.desc": "De l'essence dans un diesel, du diesel dans une voiture essence ou de l'AdBlue au mauvais endroit ? Ne démarrez pas le moteur. Nous vidons votre réservoir sur place : 24 h/24, prix fixe annoncé à l'avance, à Cologne, à Würselen et dans toute la NRW.",
   "skip": "Aller au contenu",
   "nav.label": "Navigation de la page",
   "nav.check": "Aide immédiate",
@@ -41,7 +41,7 @@ I18N.fr = {
   "st.ST": "Saxe-Anhalt",
   "st.SH": "Schleswig-Holstein",
   "st.TH": "Thuringe",
-  "region.west": "NRW, Hesse, Rhénanie-Palatinat",
+  "region.west": "Cologne, Würselen et toute la NRW",
   "region.by": "Bavière",
   "region.rm": "Francfort et Rhin-Main",
   "region.other": "Autre Land",
@@ -115,8 +115,8 @@ I18N.fr = {
   "prices.pay.cash": "Espèces",
   "prices.pay.h": "Moyens de paiement",
   "area.h": "Nous intervenons ici",
-  "area.west.h": "Rhénanie-du-Nord-Westphalie, Hesse et Rhénanie-Palatinat",
-  "area.west.p": "Cologne (Köln), Düsseldorf, Dortmund, Essen, Duisbourg, Bochum, Wuppertal, Bonn, Gelsenkirchen, Mönchengladbach, Aix-la-Chapelle (Aachen), Krefeld, Leverkusen, Solingen et les localités situées entre ces villes.",
+  "area.west.h": "Cologne, Würselen et toute la Rhénanie-du-Nord-Westphalie",
+  "area.west.p": "Cologne (Köln), Würselen, Aix-la-Chapelle (Aachen), Düsseldorf, Dortmund, Essen, Duisbourg, Bochum, Wuppertal, Bonn, Gelsenkirchen, Mönchengladbach, Krefeld, Leverkusen, Solingen et les localités situées entre ces villes.",
   "area.by.h": "Bavière",
   "area.by.p": "Munich (München), Nuremberg (Nürnberg), Augsbourg, Ratisbonne (Regensburg), Ingolstadt, Wurtzbourg, Fürth, Erlangen, Bamberg, Bayreuth, Landshut, Rosenheim, Kempten, Passau. Également le long des autoroutes A3, A8, A9, A93 et A99. Ici, c'est notre partenaire de service attitré qui intervient.",
   "area.rm.h": "Rhin-Main",
@@ -250,7 +250,7 @@ CHAT.fr = {
   "ans.ins": "Cela dépend de votre contrat. Certaines assistances et assurances tous risques en prennent une partie en charge. Vous recevez une facture à transmettre.",
   "ans.drive": "Non, s'il vous plaît. Tant que le moteur reste à l'arrêt, le mauvais carburant se pompe simplement. Seule exception : le mauvais type d'essence dans un véhicule homologué.",
   "ans.pay": "Directement sur place : en espèces, par virement instantané, avec PayPal ou par carte (Visa, Mastercard, American Express, Maestro). Vous recevez une facture.",
-  "ans.area": "Nous intervenons en Rhénanie-du-Nord-Westphalie, en Hesse, en Rhénanie-Palatinat et en Bavière. Francfort et la région Rhin-Main ont leur propre équipe avec son propre numéro. Un autre Land ? Appelez brièvement, nous vous disons tout de suite si nous pouvons venir.",
+  "ans.area": "Nous intervenons à Cologne, à Würselen et dans toute la Rhénanie-du-Nord-Westphalie. Un autre Land ? Appelez brièvement, nous vous disons tout de suite si nous pouvons venir.",
   "ans.vehicles": "Nous vidons le réservoir des voitures, utilitaires, camping-cars et motos. Pour les autres véhicules, demandez-nous brièvement au téléphone.",
   "ans.hours": "Nous sommes joignables 24 h/24, y compris la nuit, le dimanche et les jours fériés.",
   "ans.human": "Volontiers. Au téléphone, vous joignez directement notre service d'intervention :",
@@ -259,7 +259,7 @@ CHAT.fr = {
   "hi": "Bonjour !",
   "restart": "D'accord, nous recommençons.",
   "call.now": "Appeler maintenant",
-  "call.west": "NRW, Hesse, Rhénanie-Palatinat",
+  "call.west": "Cologne, Würselen et toute la NRW",
   "call.by": "Bavière",
   "call.rm": "Francfort et Rhin-Main"
 };

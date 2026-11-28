@@ -149,8 +149,8 @@
   }
 
   /* ---------- Gebiet, Standort-Weiche, Anruf und WhatsApp ---------- */
-  var STATE_KEY = { NW: 'nrw', HE: 'he', RP: 'rp', BY: 'by' };
-  var region = null;      /* gilt nur für diesen Besuch */
+  var STATE_KEY = { NW: 'nrw', HE: 'he', RP: 'rp' };
+  var region = 'west';    /* eine Nummer für das ganze Einsatzgebiet (Köln, Würselen, NRW) */
   var fix = null;         /* freigegebener Standort: { lat, lon, acc, code, region, soon } */
   var locState = 'idle';  /* idle | busy | ok | denied | fail */
   var locBusy = false;
@@ -185,7 +185,7 @@
       bar();
     }).catch(function () { /* ohne Netz bleibt das Thema der Seite */ });
   })();
-  function setRegion(r) { if (r === 'west' || r === 'by' || r === 'rm') { region = r; } }
+  function setRegion() { region = 'west'; }
   function soonAt(lat, lon) {
     var hit = null;
     Object.keys(CFG.soon || {}).forEach(function (k) {
@@ -196,9 +196,8 @@
   }
   function resolveFix(lat, lon, acc) {
     var code = stateAt(lat, lon);
-    var r = code === 'BY' ? 'by' : (STATE_KEY[code] ? 'west' : null);
-    var soon = (code && code !== 'BY') ? soonAt(lat, lon) : null;
-    if (soon) { r = CFG.soon[soon].region || soon; soon = r; } /* Raum Frankfurt/Rhein-Main hat ein eigenes Team */
+    var r = STATE_KEY[code] ? 'west' : null;
+    var soon = null;
     return { lat: lat, lon: lon, acc: acc, code: code, region: r, soon: soon };
   }
   function waDefault() {
@@ -451,7 +450,7 @@
   function callCard() {
     enqueue(function () {
       var card = el('div', 'result');
-      (region ? [region] : ['west', 'rm', 'by']).forEach(function (r) { card.appendChild(callBtn(r)); });
+      ['west'].forEach(function (r) { card.appendChild(callBtn(r)); });
       logEl.appendChild(card);
     }, 250);
   }
@@ -498,15 +497,15 @@
     }));
   }
   function setState(s) {
+    if (s === 'by' || s === 'rm') { s = 'other'; } /* außerhalb des Einsatzgebiets: trotzdem anrufen */
     S.state = s;
     S.code = null;
-    S.region = s === 'by' ? 'by' : (s === 'rm' ? 'rm' : 'west');
-    if (s !== 'other') { setRegion(S.region); }
+    S.region = 'west';
   }
   function askRegion() {
     S.asked = 'region';
     say(T('askRegion'));
-    chips((GEO_OK ? [{ label: T('p.share'), cls: 'chip-loc', go: locateChat }] : []).concat(['nrw', 'rm', 'he', 'rp', 'by', 'other'].map(function (s) {
+    chips((GEO_OK ? [{ label: T('p.share'), cls: 'chip-loc', go: locateChat }] : []).concat(['nrw', 'other'].map(function (s) {
       return { label: T('r.' + s), go: function () { setState(s); next(); } };
     })));
   }
@@ -746,9 +745,7 @@
       var st = plzState(plz[1]);
       if (st && !u.state) { u.state = st; }
       u.place = (u.place ? u.place + ' ' : 'PLZ ') + plz[1];
-      if (plzSoon(plz[1])) { u.soon = 'rm'; }
     }
-    if (!u.soon && SOON_RX.test(f)) { u.soon = 'rm'; }
     for (var k = 0; k < INTENTS.length; k++) {
       if (INTENTS[k][1].test(f)) { u.intent = INTENTS[k][0]; break; }
     }

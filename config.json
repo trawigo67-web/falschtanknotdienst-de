@@ -9,16 +9,6 @@
    "tel": "+4922039802403",
    "num": "02203 980 24 03",
    "wa": "4922039802403"
-  },
-  "by": {
-   "tel": "+491704044555",
-   "num": "0170 404 45 55",
-   "wa": "491704044555"
-  },
-  "rm": {
-   "tel": "+4915211303570",
-   "num": "01521 130 35 70",
-   "wa": "4915211303570"
   }
  },
  "price": {
@@ -26,8 +16,7 @@
   "camper": "450"
  },
  "reviews": {
-  "west": "https://maps.google.com/?cid=1920854753748776528",
-  "by": "https://share.google/4N2v560bc8yYOeLa0"
+  "west": "https://maps.google.com/?cid=1920854753748776528"
  },
  "company": "Bukalemun Studios",
  "companyShort": "Bukalemun Studios",
@@ -38,30 +27,12 @@
  "officeNum": "02203 980 24 03",
  "email": "info@bukalemunstudios.de",
  "waText": "Hallo, ich habe falsch getankt und brauche Hilfe. Mein Standort: ",
- "soon": {
-  "rm": {
-   "center": [
-    50.1109,
-    8.6821
-   ],
-   "radiusKm": 60
-  },
-  "rm-hd": {
-   "center": [
-    49.44,
-    8.58
-   ],
-   "radiusKm": 22,
-   "region": "rm"
-  }
- },
  "adminRepos": [
   "trawigo67-web/falschtanknotdienst-de",
   "trawigo67-web/tankdoktor-de"
  ],
  "reviewCounts": {
-  "west": 130,
-  "by": 90
+  "west": 130
  },
  "partners": {
   "west": {
