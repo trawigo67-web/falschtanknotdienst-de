@@ -1,7 +1,7 @@
 /* Sprachpaket Albanisch. Wird nachgeladen, wenn die Sprache gewählt wird. */
 I18N.sq = {
   "meta.title": "Karburant i gabuar? E zbrazim rezervuarin në vend",
-  "meta.desc": "Benzinë në makinë me naftë, naftë në makinë me benzinë apo AdBlue në vendin e gabuar? Mos e ndizni motorin. E zbrazim rezervuarin tuaj në vend: 24 orë në ditë, me çmim fiks paraprakisht, në Këln, Würselen dhe në gjithë NRW.",
+  "meta.desc": "Benzinë në makinë me naftë, naftë në makinë me benzinë apo AdBlue në vendin e gabuar? Mos e ndizni motorin. E zbrazim rezervuarin tuaj në vend: 24 orë në ditë, me çmim fiks paraprakisht, në Këln, Würselen dhe në gjithë NRW, e me ekipe partnere edhe në Rajn-Majn dhe Bavari.",
   "skip": "Kalo te përmbajtja",
   "nav.label": "Navigimi i faqes",
   "nav.check": "Kontroll i shpejtë",
@@ -250,7 +250,7 @@ CHAT.sq = {
   "ans.ins": "Kjo varet nga kontrata juaj. Disa paketa të ndihmës rrugore dhe sigurime kasko mbulojnë një pjesë. Merrni një faturë për ta dorëzuar.",
   "ans.drive": "Ju lutemi jo. Për sa kohë motori mbetet i fikur, karburanti i gabuar mund të nxirret thjesht. Përjashtimi i vetëm: lloji i gabuar i benzinës në një automjet të miratuar.",
   "ans.pay": "Direkt në vend: me para në dorë, me transfertë bankare të menjëhershme, me PayPal ose me kartë (Visa, Mastercard, American Express, Maestro). Merrni një faturë.",
-  "ans.area": "Punojmë në Këln, Würselen dhe në gjithë Renaninë Veriore-Vestfali. Land tjetër federal? Telefononi shkurt dhe ju tregojmë menjëherë nëse mund të vijmë.",
+  "ans.area": "Punojmë në Këln, Würselen dhe në gjithë Renaninë Veriore-Vestfali. Për Bavarinë dhe për Frankfurtin e Rajn-Majnin ka ekipe partnere me numër të vetin. Land tjetër federal? Telefononi shkurt dhe ju tregojmë menjëherë nëse mund të vijmë.",
   "ans.vehicles": "Ua zbrazim rezervuarin veturave, furgonëve, kamperëve dhe motoçikletave. Për automjete të tjera, ju lutemi pyesni në telefon.",
   "ans.hours": "Jemi në dispozicion 24 orë në ditë, edhe natën, të dielave dhe në ditë festash.",
   "ans.human": "Me kënaqësi. Në telefon flisni direkt me shërbimin tonë:",

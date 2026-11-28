@@ -15,8 +15,8 @@ LON0, LAT1, W = 5.72, 55.12, 300.0
 SPAN_KM = (15.12 - LON0) * KX   # Breite der Karte in Kilometern
 K = W / SPAN_KM                 # Einheiten je Kilometer
 H = round((LAT1 - 47.22) * KY * K)
-WEST, BY = ("NW",), ()
-CITIES = [("Köln", 50.938, 6.960, "r"), ("Würselen", 50.820, 6.126, "b")]
+WEST, BY = ("NW",), ("BY",)
+CITIES = [("Köln", 50.938, 6.960, "r"), ("Würselen", 50.820, 6.126, "b"), ("Nürnberg", 49.452, 11.077, "r"), ("München", 48.137, 11.575, "r")]
 
 
 def xy(lon, lat):
@@ -77,7 +77,8 @@ def main():
     if zones:
         body.append('<g class="m-zr">%s</g>' % "".join('<circle cx="%.1f" cy="%.1f" r="%.1f"/>' % (x, y, r + 1.6) for x, y, r in zones))
         body.append('<g class="m-z">%s</g>' % "".join('<circle cx="%.1f" cy="%.1f" r="%.1f"/>' % z for z in zones))
-    dots, labels = [], []
+    body.append('<g class="m-b"><path d="%s"/></g>' % path(rings["BY"]))
+    dots, labels = [], ['<text class="m-tz" x="%.1f" y="%.1f" text-anchor="middle">Frankfurt</text>' % (fx, fy + 3.6)]
     for name, lat, lon, side in CITIES:
         x, y = xy(lon, lat)
         dots.append('<circle cx="%.1f" cy="%.1f" r="2.7"/>' % (x, y))

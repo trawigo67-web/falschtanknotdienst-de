@@ -1,7 +1,7 @@
 /* Sprachpaket Spanisch. Wird nachgeladen, wenn die Sprache gewählt wird. */
 I18N.es = {
   "meta.title": "¿Combustible equivocado? Vaciamos el depósito en el lugar",
-  "meta.desc": "¿Gasolina en un diésel, diésel en un coche de gasolina o AdBlue donde no era? No arranque el motor. Vaciamos su depósito en el mismo lugar: las 24 horas, precio fijo por adelantado, en Colonia, Würselen y toda NRW.",
+  "meta.desc": "¿Gasolina en un diésel, diésel en un coche de gasolina o AdBlue donde no era? No arranque el motor. Vaciamos su depósito en el mismo lugar: las 24 horas, precio fijo por adelantado, en Colonia, Würselen y toda NRW, y con equipos asociados también en Rin-Meno y Baviera.",
   "skip": "Ir al contenido",
   "nav.label": "Navegación de la página",
   "nav.check": "Ayuda inmediata",
@@ -250,7 +250,7 @@ CHAT.es = {
   "ans.ins": "Depende de su póliza. Algunas asistencias en carretera y seguros a todo riesgo cubren una parte. Recibe una factura para presentarla.",
   "ans.drive": "Por favor, no. Mientras el motor siga apagado, el combustible equivocado se puede extraer sin más. Única excepción: el tipo de gasolina equivocado en un vehículo autorizado.",
   "ans.pay": "Directamente en el lugar: en efectivo, por transferencia inmediata, con PayPal o con tarjeta (Visa, Mastercard, American Express, Maestro). Recibe una factura.",
-  "ans.area": "Trabajamos en Colonia, Würselen y toda Renania del Norte-Westfalia. ¿Otro estado federado? Llame un momento y le decimos enseguida si podemos ir.",
+  "ans.area": "Trabajamos en Colonia, Würselen y toda Renania del Norte-Westfalia. Para Baviera y para Fráncfort y Rin-Meno hay equipos asociados con número propio. ¿Otro estado federado? Llame un momento y le decimos enseguida si podemos ir.",
   "ans.vehicles": "Vaciamos el depósito de turismos, furgonetas, autocaravanas y motos. Para otros vehículos, pregunte un momento por teléfono.",
   "ans.hours": "Estamos disponibles las 24 horas, también de noche, los domingos y los festivos.",
   "ans.human": "Con mucho gusto. Por teléfono habla directamente con nuestro servicio:",

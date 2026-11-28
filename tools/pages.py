@@ -12,14 +12,19 @@ E = htmlmod.escape
 
 
 def call_box(cfg, only=None):
-    r = cfg["regions"]["west"]
-    return ('<div class="pg-calls"><a class="pg-call" href="tel:%s"><span class="pg-call-l">Jetzt anrufen</span><span class="pg-call-n">%s</span>'
-            '<span class="pg-call-w">%s</span></a></div>' % (r["tel"], E(r["num"]), E("Köln, Würselen und ganz NRW · rund um die Uhr")))
+    rows = []
+    for key, label in (("west", "Köln, Würselen und ganz NRW"), ("rm", "Frankfurt und Rhein-Main"), ("by", "Bayern")):
+        if only and key not in only:
+            continue
+        r = cfg["regions"][key]
+        rows.append('<a class="pg-call" href="tel:%s"><span class="pg-call-l">Jetzt anrufen</span><span class="pg-call-n">%s</span>'
+                    '<span class="pg-call-w">%s</span></a>' % (r["tel"], E(r["num"]), E(label)))
+    return '<div class="pg-calls">%s</div>' % "".join(rows)
 
 
 def pages(cfg):
     car, camper = cfg["price"]["car"], cfg["price"]["camper"]
-    W = cfg["regions"]["west"]["num"]
+    W, R, B = (cfg["regions"][k]["num"] for k in ("west", "rm", "by"))
     first = """<div class="pg-alert"><strong>Motor aus lassen.</strong> Nicht starten, die Zündung nicht einschalten. Sind Sie schon gefahren:
 an der nächsten sicheren Stelle anhalten, Motor abstellen, nicht erneut starten.</div>"""
     P = []
@@ -263,16 +268,20 @@ an der nächsten sicheren Stelle anhalten, Motor abstellen, nicht erneut starten
 
     P.append(dict(slug="einsatzgebiet", short="Einsatzgebiet",
         title="Einsatzgebiet: Köln, Würselen und NRW | {brand}",
-        desc="Falsch getankt in Köln, Würselen oder anderswo in NRW? Wir pumpen rund um die Uhr direkt vor Ort ab. Eine Nummer: %s." % W,
+        desc="Standort Köln: Abpumpen bei Falschbetankung in Köln, Würselen und ganz NRW, rund um die Uhr unter %s. Partnerteams in Rhein-Main und Bayern." % W,
         h1="Unser Einsatzgebiet",
-        lead="Wir sind in Köln, in Würselen und in ganz Nordrhein-Westfalen im Einsatz, rund um die Uhr unter einer Nummer. Sie stehen woanders? Rufen Sie trotzdem an, wir sagen Ihnen sofort, ob wir kommen können.",
+        lead="Unser Standort ist Köln. Wir sind in Köln, in Würselen und in ganz Nordrhein-Westfalen im Einsatz. Für Frankfurt und Rhein-Main sowie für Bayern gibt es Partnerteams mit eigener Nummer.",
         body="""<ul class="pg-cards">
 <li><a href="/einsatzgebiet/koeln/"><strong>Köln</strong><span>Alle Stadtbezirke und das Umland, zum Beispiel Leverkusen, Bergisch Gladbach und Bonn</span></a></li>
 <li><a href="/einsatzgebiet/wuerselen/"><strong>Würselen</strong><span>Würselen, Aachen und die Nachbarorte der StädteRegion Aachen</span></a></li>
 </ul>
 <h2>Ganz Nordrhein-Westfalen</h2>
 <p>Auch in Düsseldorf, Dortmund, Essen, Duisburg, Bochum, Wuppertal, Gelsenkirchen, Mönchengladbach, Krefeld, Solingen und den Orten dazwischen sind wir für Sie da.</p>
-"""))
+<h2>Partnerteams in Rhein-Main und Bayern</h2>
+<p>Frankfurt und Rhein-Main: %s, zum Beispiel für Frankfurt am Main, Offenbach, Darmstadt, Wiesbaden, Mainz und Hanau.</p>
+<p>Bayern: %s, zum Beispiel für München, Nürnberg, Augsburg, Regensburg und Würzburg.</p>
+<p>Sie stehen in einem anderen Bundesland? Rufen Sie die Nummer für Köln und NRW an, wir sagen Ihnen sofort, ob wir kommen können.</p>
+""" % (E(R), E(B))))
     return P
 
 
@@ -342,7 +351,7 @@ def render(cfg, p, base_css, theme, url, canon_base, display, brand_html, all_pa
     more = "".join('<li><a href="/%s/">%s</a></li>' % (q["slug"], E(q["short"])) for q in all_pages if q["slug"] != p["slug"])
     sticky_tel = cfg["regions"][p["calls"][0]]["tel"] if p.get("calls") else cfg["regions"]["west"]["tel"]
     sticky_num = cfg["regions"][p["calls"][0]]["num"] if p.get("calls") else cfg["regions"]["west"]["num"]
-    sticky_lbl = "Jetzt anrufen: %s" % sticky_num
+    sticky_lbl = "Jetzt anrufen: %s" % sticky_num if p.get("calls") else "Anrufen (Köln und NRW): %s" % sticky_num
     return """<!DOCTYPE html>
 <html lang="de" data-theme="%(theme)s">
 <head>

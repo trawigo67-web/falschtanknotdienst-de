@@ -1,7 +1,7 @@
 /* Sprachpaket Französisch. Wird nachgeladen, wenn die Sprache gewählt wird. */
 I18N.fr = {
   "meta.title": "Erreur de carburant ? Nous vidons le réservoir sur place",
-  "meta.desc": "De l'essence dans un diesel, du diesel dans une voiture essence ou de l'AdBlue au mauvais endroit ? Ne démarrez pas le moteur. Nous vidons votre réservoir sur place : 24 h/24, prix fixe annoncé à l'avance, à Cologne, à Würselen et dans toute la NRW.",
+  "meta.desc": "De l'essence dans un diesel, du diesel dans une voiture essence ou de l'AdBlue au mauvais endroit ? Ne démarrez pas le moteur. Nous vidons votre réservoir sur place : 24 h/24, prix fixe annoncé à l'avance, à Cologne, à Würselen et dans toute la NRW, et avec des équipes partenaires aussi dans la région Rhin-Main et en Bavière.",
   "skip": "Aller au contenu",
   "nav.label": "Navigation de la page",
   "nav.check": "Aide immédiate",
@@ -250,7 +250,7 @@ CHAT.fr = {
   "ans.ins": "Cela dépend de votre contrat. Certaines assistances et assurances tous risques en prennent une partie en charge. Vous recevez une facture à transmettre.",
   "ans.drive": "Non, s'il vous plaît. Tant que le moteur reste à l'arrêt, le mauvais carburant se pompe simplement. Seule exception : le mauvais type d'essence dans un véhicule homologué.",
   "ans.pay": "Directement sur place : en espèces, par virement instantané, avec PayPal ou par carte (Visa, Mastercard, American Express, Maestro). Vous recevez une facture.",
-  "ans.area": "Nous intervenons à Cologne, à Würselen et dans toute la Rhénanie-du-Nord-Westphalie. Un autre Land ? Appelez brièvement, nous vous disons tout de suite si nous pouvons venir.",
+  "ans.area": "Nous intervenons à Cologne, à Würselen et dans toute la Rhénanie-du-Nord-Westphalie. La Bavière ainsi que Francfort et la région Rhin-Main ont des équipes partenaires avec leur propre numéro. Un autre Land ? Appelez brièvement, nous vous disons tout de suite si nous pouvons venir.",
   "ans.vehicles": "Nous vidons le réservoir des voitures, utilitaires, camping-cars et motos. Pour les autres véhicules, demandez-nous brièvement au téléphone.",
   "ans.hours": "Nous sommes joignables 24 h/24, y compris la nuit, le dimanche et les jours fériés.",
   "ans.human": "Volontiers. Au téléphone, vous joignez directement notre service d'intervention :",

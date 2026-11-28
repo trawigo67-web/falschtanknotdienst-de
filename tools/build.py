@@ -92,9 +92,11 @@ def build(cfg, mode, out):
         "MARK_PLATE": marks.glyph(mark, th["sign"], th["sign"] if mark == "puls" else th.get("mark", th["signal"])),
         "REVIEWS_TOTAL": str(sum(cfg.get("reviewCounts", {}).values())),
         "WEST_TEL": cfg["regions"]["west"]["tel"], "WEST_NUM": cfg["regions"]["west"]["num"], "WEST_WA": cfg["regions"]["west"]["wa"],
+        "RM_TEL": cfg["regions"]["rm"]["tel"], "RM_NUM": cfg["regions"]["rm"]["num"], "RM_WA": cfg["regions"]["rm"]["wa"],
+        "BY_TEL": cfg["regions"]["by"]["tel"], "BY_NUM": cfg["regions"]["by"]["num"], "BY_WA": cfg["regions"]["by"]["wa"],
         "WA_TEXT": urllib.parse.quote(cfg["waText"]),
         "PRICE_CAR": cfg["price"]["car"], "PRICE_CAMPER": cfg["price"]["camper"],
-        "REVIEWS_WEST": htmlmod.escape(cfg["reviews"]["west"]),
+        "REVIEWS_WEST": htmlmod.escape(cfg["reviews"]["west"]), "REVIEWS_BY": htmlmod.escape(cfg["reviews"]["by"]),
         "COMPANY": cfg["company"], "COMPANY_SHORT": cfg["companyShort"], "OWNER": cfg["owner"],
         "STREET": cfg["street"], "CITY": cfg["city"],
         "OFFICE_TEL": cfg["officeTel"], "OFFICE_NUM": cfg["officeNum"], "EMAIL": cfg["email"],
@@ -121,16 +123,16 @@ def build(cfg, mode, out):
         "name": display, "serviceType": "Abpumpen bei Falschbetankung",
         "description": "Vermittlung von mobilem Abpumpservice bei Falschbetankung (Benzin im Diesel, Diesel im Benziner, AdBlue). Den Einsatz führt ein Partnerbetrieb in der Region aus.",
         "url": canon, "image": url + "brand/%s/og.png" % theme,
-        "areaServed": ["Köln", "Würselen", "Aachen", "Nordrhein-Westfalen"],
+        "areaServed": ["Köln", "Würselen", "Aachen", "Nordrhein-Westfalen", "Frankfurt am Main", "Rhein-Main-Gebiet", "Bayern"],
         "offers": {"@type": "Offer", "priceSpecification": {"@type": "PriceSpecification", "minPrice": cfg["price"]["car"], "priceCurrency": "EUR"}},
         "hoursAvailable": hours,
         "broker": {"@type": "Organization", "name": cfg["company"], "address": postal(cfg["street"], cfg["city"]),
                    "telephone": cfg["officeTel"], "email": cfg["email"], "logo": url + "brand/%s/icon-512.png" % theme},
-        "availableChannel": [channel("west", "DE-NW")],
+        "availableChannel": [channel("west", ["DE-NW", "DE-HE", "DE-RP"]), channel("rm", ["DE-HE", "DE-RP"]), channel("by", "DE-BY")],
     }]
     if pw.get("company"):
         ld[0]["provider"] = {"@type": "AutomotiveBusiness", "name": pw["company"], "address": postal(pw["street"], pw["city"]),
-                             "areaServed": ["Köln", "Würselen", "Nordrhein-Westfalen"],
+                             "areaServed": ["Nordrhein-Westfalen", "Hessen", "Rheinland-Pfalz"],
                              "sameAs": [cfg["reviews"]["west"]] if cfg.get("reviews", {}).get("west") else []}
     ld.append({"@context": "https://schema.org", "@type": "FAQPage",
         "mainEntity": [{"@type": "Question", "name": strip(q), "acceptedAnswer": {"@type": "Answer", "text": strip(a)}} for q, a in faq]})

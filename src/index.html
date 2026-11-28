@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{{TITLE}}</title>
-<meta name="description" content="Benzin statt Diesel, Diesel statt Benzin oder AdBlue im Tank? Motor aus lassen. Unser Abpumpservice kommt rund um die Uhr zu Ihnen: Festpreis vorab, in Köln, Würselen und ganz NRW.">
+<meta name="description" content="Benzin statt Diesel, Diesel statt Benzin oder AdBlue im Tank? Motor aus lassen. Unser Abpumpservice kommt rund um die Uhr zu Ihnen: Festpreis vorab, in Köln, Würselen und ganz NRW, mit Partnerteams auch in Rhein-Main und Bayern.">
 <meta name="robots" content="{{ROBOTS}}">
 {{CANONICAL}}
 <meta name="format-detection" content="telephone=no">
@@ -143,6 +143,14 @@
         <a class="btn-call" href="tel:{{WEST_TEL}}" data-region="west">
           <span class="call-ico" aria-hidden="true"><svg class="ico"><use href="#i-phone"/></svg></span>
           <span class="btn-call-text"><span class="call-label" data-i18n="cta.call">Jetzt anrufen</span><span class="num">{{WEST_NUM}}</span><span class="where" data-i18n="region.west">Köln, Würselen und ganz NRW</span></span>
+        </a>
+        <a class="btn-call" href="tel:{{BY_TEL}}" data-region="by">
+          <span class="call-ico" aria-hidden="true"><svg class="ico"><use href="#i-phone"/></svg></span>
+          <span class="btn-call-text"><span class="call-label" data-i18n="cta.call">Jetzt anrufen</span><span class="num">{{BY_NUM}}</span><span class="where" data-i18n="region.by">Bayern</span></span>
+        </a>
+        <a class="btn-call" href="tel:{{RM_TEL}}" data-region="rm">
+          <span class="call-ico" aria-hidden="true"><svg class="ico"><use href="#i-phone"/></svg></span>
+          <span class="btn-call-text"><span class="call-label" data-i18n="cta.call">Jetzt anrufen</span><span class="num">{{RM_NUM}}</span><span class="where" data-i18n="region.rm">Frankfurt und Rhein-Main</span></span>
         </a>
         <div class="callpanel-more">
           <a class="btn btn-ghost btn-wa-ghost" href="https://wa.me/{{WEST_WA}}?text={{WA_TEXT}}" data-open-sheet="wa" rel="noopener">
@@ -354,6 +362,8 @@
       {{MAP_SVG}}
       <ul class="map-legend">
         <li><span class="zone zone-west" aria-hidden="true"></span><span data-i18n="region.west">Köln, Würselen und ganz NRW</span></li>
+        <li><span class="zone zone-by" aria-hidden="true"></span><span data-i18n="region.by">Bayern</span></li>
+        <li><span class="zone zone-rm" aria-hidden="true"></span><span data-i18n="region.rm">Frankfurt und Rhein-Main</span></li>
       </ul>
     </div>
     <div class="areas">
@@ -363,6 +373,23 @@
         <a class="btn-call btn-call-s" href="tel:{{WEST_TEL}}" data-region="west">
           <span class="call-ico" aria-hidden="true"><svg class="ico"><use href="#i-phone"/></svg></span>
           <span class="btn-call-text"><span class="call-label" data-i18n="cta.call">Jetzt anrufen</span><span class="num">{{WEST_NUM}}</span></span>
+        </a>
+      </div>
+      <div class="area">
+        <h3><span class="zone zone-by" aria-hidden="true"></span><span data-i18n="area.by.h">Bayern</span></h3>
+        <p data-i18n="area.by.p">München, Nürnberg, Augsburg, Regensburg, Ingolstadt, Würzburg, Fürth, Erlangen, Bamberg, Bayreuth, Landshut, Rosenheim, Kempten, Passau. Auch entlang der A3, A8, A9, A93 und A99. Hier fährt unser fester Servicepartner.</p>
+        <a class="btn-call btn-call-s" href="tel:{{BY_TEL}}" data-region="by">
+          <span class="call-ico" aria-hidden="true"><svg class="ico"><use href="#i-phone"/></svg></span>
+          <span class="btn-call-text"><span class="call-label" data-i18n="cta.call">Jetzt anrufen</span><span class="num">{{BY_NUM}}</span></span>
+        </a>
+      </div>
+      <div class="area area-new" id="rhein-main">
+        <h3><span class="zone zone-rm" aria-hidden="true"></span><span data-i18n="area.rm.h">Rhein-Main</span> <span class="soon-tag" data-i18n="soon.tag">Neu</span></h3>
+        <p data-i18n="area.rm.p">Frankfurt am Main, Offenbach, Darmstadt, Wiesbaden, Mainz, Hanau, Bad Homburg, Rüsselsheim, Friedberg, Gießen, Wetzlar, Limburg, Bensheim und Worms. Dazu der weitere Umkreis bis etwa 100 Kilometer, zum Beispiel Mannheim, Ludwigshafen, Heidelberg, Marburg, Fulda und Koblenz.</p>
+        <p class="area-new-lead" data-i18n="area.rm.soon">Eigenes Team mit eigener Nummer, rund um die Uhr.</p>
+        <a class="btn-call btn-call-s" href="tel:{{RM_TEL}}" data-region="rm">
+          <span class="call-ico" aria-hidden="true"><svg class="ico"><use href="#i-phone"/></svg></span>
+          <span class="btn-call-text"><span class="call-label" data-i18n="cta.call">Jetzt anrufen</span><span class="num">{{RM_NUM}}</span></span>
         </a>
       </div>
     </div>
@@ -381,6 +408,14 @@
         <div class="rating-body">
           <span class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
           <p data-i18n="rating.west"><strong>130 Bewertungen</strong> für den Partnerbetrieb in NRW</p>
+          <span class="textlink" data-i18n="rating.read">Bewertungen bei Google lesen</span>
+        </div>
+      </a>
+      <a class="rating-card" href="{{REVIEWS_BY}}" rel="noopener">
+        <p class="score">5,0</p>
+        <div class="rating-body">
+          <span class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
+          <p data-i18n="rating.by"><strong>90 Bewertungen</strong> für den Partnerbetrieb in Bayern</p>
           <span class="textlink" data-i18n="rating.read">Bewertungen bei Google lesen</span>
         </div>
       </a>
@@ -440,6 +475,14 @@
           <span class="call-ico" aria-hidden="true"><svg class="ico"><use href="#i-phone"/></svg></span>
           <span class="btn-call-text"><span class="call-label" data-i18n="cta.call">Jetzt anrufen</span><span class="num">{{WEST_NUM}}</span><span class="where" data-i18n="region.west">Köln, Würselen und ganz NRW</span></span>
         </a>
+        <a class="btn-call" href="tel:{{BY_TEL}}" data-region="by">
+          <span class="call-ico" aria-hidden="true"><svg class="ico"><use href="#i-phone"/></svg></span>
+          <span class="btn-call-text"><span class="call-label" data-i18n="cta.call">Jetzt anrufen</span><span class="num">{{BY_NUM}}</span><span class="where" data-i18n="region.by">Bayern</span></span>
+        </a>
+        <a class="btn-call" href="tel:{{RM_TEL}}" data-region="rm">
+          <span class="call-ico" aria-hidden="true"><svg class="ico"><use href="#i-phone"/></svg></span>
+          <span class="btn-call-text"><span class="call-label" data-i18n="cta.call">Jetzt anrufen</span><span class="num">{{RM_NUM}}</span><span class="where" data-i18n="region.rm">Frankfurt und Rhein-Main</span></span>
+        </a>
         <div class="callpanel-more">
           <a class="btn btn-ghost btn-wa-ghost" href="https://wa.me/{{WEST_WA}}?text={{WA_TEXT}}" data-open-sheet="wa" rel="noopener">
             <svg class="ico" aria-hidden="true"><use href="#i-bubble"/></svg><span data-i18n="cta.wa">WhatsApp</span>
@@ -462,10 +505,10 @@
   <p>{{COMPANY}}<br>Inhaber: {{OWNER}}<br>{{STREET}}<br>{{CITY}}</p>
   <h2>Kontakt</h2>
   <p>Telefon und WhatsApp: <a href="tel:{{OFFICE_TEL}}">{{OFFICE_NUM}}</a><br>E-Mail: <a href="mailto:{{EMAIL}}">{{EMAIL}}</a></p>
-  <p>Einsatz-Hotline, rund um die Uhr: <a href="tel:{{WEST_TEL}}">{{WEST_NUM}}</a></p>
+  <p>Einsatz-Hotline Köln, Würselen und NRW: <a href="tel:{{WEST_TEL}}">{{WEST_NUM}}</a><br>Einsatz-Hotline Bayern: <a href="tel:{{BY_TEL}}">{{BY_NUM}}</a><br>Einsatz-Hotline Frankfurt und Rhein-Main: <a href="tel:{{RM_TEL}}">{{RM_NUM}}</a></p>
   <h2>Wer den Einsatz ausführt</h2>
   <p>{{DISPLAY}} ist ein Service von {{COMPANY}}. Wir vermitteln Ihre Anfrage an einen Partnerbetrieb in Ihrer Region. Den Einsatz führt der Partnerbetrieb aus; mit ihm kommt der Auftrag zustande, und er stellt Ihnen die Rechnung.</p>
-  <p>Partnerbetrieb: {{P_WEST_COMPANY}}, Inhaber {{P_WEST_OWNER}}, {{P_WEST_STREET}}, {{P_WEST_CITY}}.</p>
+  <p>Partnerbetrieb für NRW, Hessen und Rheinland-Pfalz: {{P_WEST_COMPANY}}, Inhaber {{P_WEST_OWNER}}, {{P_WEST_STREET}}, {{P_WEST_CITY}}.<br>Für Bayern sowie Frankfurt und Rhein-Main arbeiten wir mit weiteren Partnerbetrieben zusammen. Name und Anschrift nennt Ihnen der Partnerbetrieb am Telefon, bevor er losfährt.</p>
   <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
   <p>{{OWNER}}, Anschrift wie oben</p>
   <h2>Verbraucherstreitbeilegung</h2>
@@ -506,7 +549,7 @@
 </article>
 
 <footer class="site-footer">
-  <nav class="footer-guide wrap" aria-label="Ratgeber" lang="de" dir="ltr"><a href="/falsch-getankt/">Falsch getankt: was tun?</a><a href="/benzin-im-diesel/">Benzin statt Diesel</a><a href="/diesel-im-benziner/">Diesel statt Benzin</a><a href="/adblue-im-dieseltank/">AdBlue im Dieseltank</a><a href="/kosten/">Kosten</a><a href="/versicherung/">Zahlt die Versicherung?</a><a href="/mietwagen-firmenwagen/">Mietwagen und Firmenwagen</a><a href="/motorrad/">Motorrad</a><a href="/transporter-lkw/">Transporter und Lkw</a><a href="/einsatzgebiet/koeln/">Falsch getankt in Köln</a><a href="/einsatzgebiet/wuerselen/">Falsch getankt in Würselen</a></nav>
+  <nav class="footer-guide wrap" aria-label="Ratgeber" lang="de" dir="ltr"><a href="/falsch-getankt/">Falsch getankt: was tun?</a><a href="/benzin-im-diesel/">Benzin statt Diesel</a><a href="/diesel-im-benziner/">Diesel statt Benzin</a><a href="/adblue-im-dieseltank/">AdBlue im Dieseltank</a><a href="/kosten/">Kosten</a><a href="/versicherung/">Zahlt die Versicherung?</a><a href="/mietwagen-firmenwagen/">Mietwagen und Firmenwagen</a><a href="/motorrad/">Motorrad</a><a href="/transporter-lkw/">Transporter und Lkw</a><a href="/einsatzgebiet/koeln/">Falsch getankt in Köln</a><a href="/einsatzgebiet/wuerselen/">Falsch getankt in Würselen</a><a href="/einsatzgebiet/">Einsatzgebiet</a></nav>
   <div class="wrap footer-grid">
     <div class="footer-brand">
       <p class="brand brand-footer"><svg class="brand-mark" aria-hidden="true"><use href="#g-brand"/></svg><span class="brand-name">{{BRAND_HTML}}<span class="brand-tld">{{TLD}}</span></span></p>
@@ -514,6 +557,8 @@
     </div>
     <ul class="footer-lines">
       <li><span data-i18n="region.west">Köln, Würselen und ganz NRW</span><a class="num" href="tel:{{WEST_TEL}}" data-region="west">{{WEST_NUM}}</a></li>
+      <li><span data-i18n="region.by">Bayern</span><a class="num" href="tel:{{BY_TEL}}" data-region="by">{{BY_NUM}}</a></li>
+      <li><span data-i18n="region.rm">Frankfurt und Rhein-Main</span><a class="num" href="tel:{{RM_TEL}}" data-region="rm">{{RM_NUM}}</a></li>
     </ul>
     <nav class="footer-nav" aria-label="Rechtliches">
       <a href="#impressum">Impressum</a>
@@ -563,6 +608,8 @@
     </button>
     <p class="loc-status" role="status" hidden></p>
     <a class="sheet-row" data-sheet-region="west" href="tel:{{WEST_TEL}}"><span class="sheet-where" data-i18n="region.west">Köln, Würselen und ganz NRW</span><span class="num">{{WEST_NUM}}</span></a>
+    <a class="sheet-row" data-sheet-region="by" href="tel:{{BY_TEL}}"><span class="sheet-where" data-i18n="region.by">Bayern</span><span class="num">{{BY_NUM}}</span></a>
+    <a class="sheet-row" data-sheet-region="rm" href="tel:{{RM_TEL}}"><span class="sheet-where" data-i18n="region.rm">Frankfurt und Rhein-Main</span><span class="num">{{RM_NUM}}</span></a>
     <a class="sheet-row sheet-row-other" data-sheet-region="other" href="tel:{{WEST_TEL}}"><span class="sheet-where" data-i18n="region.other">Anderes Bundesland</span><span class="num">{{WEST_NUM}}</span></a>
     <p class="sheet-note" data-i18n="sheet.note.call">Tippen Sie auf Ihr Gebiet. Ihr Telefon wählt dann die passende Nummer.</p>
   </div>

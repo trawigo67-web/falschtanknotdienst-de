@@ -1,7 +1,7 @@
 /* Sprachpaket Italienisch. Wird nachgeladen, wenn die Sprache gewählt wird. */
 I18N.it = {
   "meta.title": "Carburante sbagliato? Svuotiamo il serbatoio sul posto",
-  "meta.desc": "Benzina in un diesel, diesel in un'auto a benzina o AdBlue nel posto sbagliato? Non avvii il motore. Svuotiamo il serbatoio direttamente sul posto: 24 ore su 24, prezzo fisso comunicato in anticipo, a Colonia, a Würselen e in tutta la NRW.",
+  "meta.desc": "Benzina in un diesel, diesel in un'auto a benzina o AdBlue nel posto sbagliato? Non avvii il motore. Svuotiamo il serbatoio direttamente sul posto: 24 ore su 24, prezzo fisso comunicato in anticipo, a Colonia, a Würselen e in tutta la NRW, e con squadre partner anche nel Reno-Meno e in Baviera.",
   "skip": "Vai al contenuto",
   "nav.label": "Navigazione della pagina",
   "nav.check": "Aiuto immediato",
@@ -250,7 +250,7 @@ CHAT.it = {
   "ans.ins": "Dipende dal Suo contratto. Alcune assistenze stradali e polizze kasko ne coprono una parte. Riceve una fattura da presentare.",
   "ans.drive": "Per favore no. Finché il motore resta spento, il carburante sbagliato si può semplicemente aspirare. Unica eccezione: il tipo di benzina sbagliato in un veicolo omologato.",
   "ans.pay": "Direttamente sul posto: in contanti, con bonifico istantaneo, con PayPal o con carta (Visa, Mastercard, American Express, Maestro). Riceve una fattura.",
-  "ans.area": "Interveniamo a Colonia, a Würselen e in tutta la Renania Settentrionale-Vestfalia. Un altro Land? Chiami un momento, Le diciamo subito se possiamo venire.",
+  "ans.area": "Interveniamo a Colonia, a Würselen e in tutta la Renania Settentrionale-Vestfalia. Per la Baviera e per Francoforte e Reno-Meno ci sono squadre partner con un numero proprio. Un altro Land? Chiami un momento, Le diciamo subito se possiamo venire.",
   "ans.vehicles": "Svuotiamo il serbatoio di auto, furgoni, camper e moto. Per altri veicoli chieda un momento al telefono.",
   "ans.hours": "Siamo raggiungibili 24 ore su 24, anche di notte, la domenica e nei festivi.",
   "ans.human": "Volentieri. Al telefono parla direttamente con il nostro servizio di intervento:",
