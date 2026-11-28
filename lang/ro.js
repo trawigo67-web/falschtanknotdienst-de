@@ -1,7 +1,7 @@
 /* Sprachpaket Rumänisch. Wird nachgeladen, wenn die Sprache gewählt wird. */
 I18N.ro = {
   "meta.title": "Ați alimentat greșit? Golim rezervorul pe loc",
-  "meta.desc": "Benzină în mașină diesel, motorină în mașină pe benzină sau AdBlue pus greșit? Nu porniți motorul. Golim rezervorul pe loc: non-stop, preț fix stabilit dinainte, în Köln, Würselen și în tot landul NRW.",
+  "meta.desc": "Benzină în mașină diesel, motorină în mașină pe benzină sau AdBlue pus greșit? Nu porniți motorul. Golim rezervorul pe loc: non-stop, preț fix stabilit dinainte, în Köln, Würselen și în tot landul NRW, iar cu echipe partenere și în Rin-Main și Bavaria.",
   "skip": "Sari la conținut",
   "nav.label": "Navigare în pagină",
   "nav.check": "Verificare rapidă",
@@ -52,7 +52,7 @@ I18N.ro = {
   "cta.callask": "Sunați și întrebați",
   "hero.note": "Intervenția o preia firma parteneră din regiunea dumneavoastră; prețul fix îl aflați la telefon. Sunteți în alt land federal? Sunați oricum.",
   "facts.rating.t": "5,0 pe Google",
-  "facts.rating.s": "130 de recenzii ale partenerilor",
+  "facts.rating.s": "220 de recenzii ale partenerilor",
   "facts.hours.t": "Non-stop",
   "facts.hours.s": "inclusiv duminica și de sărbători",
   "facts.price.t": "Preț fix stabilit dinainte",
@@ -250,7 +250,7 @@ CHAT.ro = {
   "ans.ins": "Depinde de contract. Unele pachete de asistență rutieră și asigurări CASCO acoperă o parte. Primiți o factură pe care o puteți depune.",
   "ans.drive": "Vă rog, nu. Cât timp motorul rămâne oprit, combustibilul greșit poate fi pur și simplu scos. Singura excepție: tipul greșit de benzină la o mașină aprobată.",
   "ans.pay": "Pe loc: în numerar, prin transfer bancar instant, cu PayPal sau cu cardul (Visa, Mastercard, American Express, Maestro). Primiți factură.",
-  "ans.area": "Lucrăm în Köln, Würselen și în toată Renania de Nord-Westfalia. Alt land? Sunați și vă spunem imediat dacă putem veni.",
+  "ans.area": "Lucrăm în Köln, Würselen și în toată Renania de Nord-Westfalia. Pentru Bavaria și pentru Frankfurt și Rin-Main avem echipe partenere cu număr propriu. Alt land? Sunați și vă spunem imediat dacă putem veni.",
   "ans.vehicles": "Golim rezervorul la autoturisme, dube, autorulote și motociclete. Pentru alte vehicule, întrebați la telefon.",
   "ans.hours": "Suntem disponibili non-stop, inclusiv noaptea, duminica și de sărbători.",
   "ans.human": "Cu plăcere. La telefon ajungeți direct la dispeceratul nostru:",

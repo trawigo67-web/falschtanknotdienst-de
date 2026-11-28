@@ -1,7 +1,7 @@
 /* Sprachpaket Polnisch. Wird nachgeladen, wenn die Sprache gewählt wird. */
 I18N.pl = {
   "meta.title": "Złe paliwo w baku? Wypompujemy je na miejscu",
-  "meta.desc": "Benzyna w dieslu, diesel w aucie benzynowym albo pomylony AdBlue? Nie uruchamiaj silnika. Wypompujemy paliwo na miejscu: całą dobę, stała cena z góry, w Kolonii, Würselen i całej NRW.",
+  "meta.desc": "Benzyna w dieslu, diesel w aucie benzynowym albo pomylony AdBlue? Nie uruchamiaj silnika. Wypompujemy paliwo na miejscu: całą dobę, stała cena z góry, w Kolonii, Würselen i całej NRW, a z ekipami partnerskimi także w regionie Ren-Men i w Bawarii.",
   "skip": "Przejdź do treści",
   "nav.label": "Nawigacja strony",
   "nav.check": "Szybka pomoc",
@@ -52,7 +52,7 @@ I18N.pl = {
   "cta.callask": "Zadzwoń i zapytaj",
   "hero.note": "Interwencję przejmuje firma partnerska w Twoim regionie; stałą cenę poznasz przez telefon. Jesteś w innym kraju związkowym? Zadzwoń mimo to.",
   "facts.rating.t": "5,0 w Google",
-  "facts.rating.s": "130 opinii o partnerach",
+  "facts.rating.s": "220 opinii o partnerach",
   "facts.hours.t": "Całą dobę",
   "facts.hours.s": "także w niedziele i święta",
   "facts.price.t": "Stała cena z góry",
@@ -250,7 +250,7 @@ CHAT.pl = {
   "ans.ins": "To zależy od polisy. Niektóre pakiety assistance i autocasco pokrywają część kosztów. Otrzymasz fakturę do przedłożenia.",
   "ans.drive": "Lepiej nie. Dopóki silnik jest wyłączony, złe paliwo można po prostu wypompować. Jedyny wyjątek to zły rodzaj benzyny w aucie z dopuszczeniem.",
   "ans.pay": "Na miejscu: gotówką, przelewem natychmiastowym, przez PayPal albo kartą (Visa, Mastercard, American Express, Maestro). Otrzymasz fakturę.",
-  "ans.area": "Działamy w Kolonii, Würselen i całej Nadrenii Północnej-Westfalii. Inny land? Zadzwoń, a od razu powiemy, czy możemy przyjechać.",
+  "ans.area": "Działamy w Kolonii, Würselen i całej Nadrenii Północnej-Westfalii. Dla Bawarii oraz Frankfurtu i regionu Ren-Men są ekipy partnerskie z własnym numerem. Inny land? Zadzwoń, a od razu powiemy, czy możemy przyjechać.",
   "ans.vehicles": "Wypompowujemy paliwo z samochodów osobowych, busów, kamperów i motocykli. O inne pojazdy zapytaj przez telefon.",
   "ans.hours": "Jesteśmy dostępni całą dobę, także w nocy, w niedziele i święta.",
   "ans.human": "Oczywiście. Pod tym numerem połączysz się bezpośrednio z naszą dyspozytornią:",
