@@ -199,6 +199,7 @@ svg.fact-star{color:var(--brand-ab);fill:currentColor;stroke:none}
 .section-head{display:grid;gap:12px;margin-bottom:26px;max-width:42rem}
 h2{font-size:clamp(2.15rem,8.6vw,3.3rem);letter-spacing:-.006em}
 .intro{font-size:1.125rem;color:var(--muted)}
+.rating-team{margin-top:18px;max-width:42rem}
 .fine{font-size:.9375rem;color:var(--muted);margin-top:16px;max-width:42rem}
 .textlink{color:var(--link);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 

@@ -128,6 +128,8 @@ I18N.sq = {
   "rating.by": "<strong>90 vlerësime</strong> për firmën partnere në Bavari",
   "rating.read": "Lexoni vlerësimet në Google",
   "rating.fine": "Gjendja: nëntor 2026. Shifrat vijnë nga profilet në Google të firmave tona partnere. Atje mund të lexoni çdo vlerësim.",
+  "rating.team": "Tankdoktor është një shërbim i ri i Bukalemun Studios. Ndërhyrjet i kryejnë firma partnere me përvojë; yjet më sipër janë vlerësimet e tyre, jo tonat. Ne e marrim telefonatën tuaj, dërgojmë ekipin më të afërt dhe e ndjekim çdo punë derisa të vazhdoni rrugën.",
+  "rating.help": "Karburant i gabuar, qoftë benzinë në naftë, naftë në makinë me benzinë apo AdBlue në rezervuarin e naftës: shërbimi ynë i urgjencës është i arritshëm 24 orë si ndihmë rrugore e lëvizshme. Ekipi partner e zbraz rezervuarin në vend dhe shpëlan sistemin e karburantit, zakonisht pa karrotrec.",
   "faq.h": "Pyetje të shpeshta",
   "faq.q1": "A mund të vazhdoj të ngas pasi kam mbushur karburant të gabuar?",
   "faq.a1": "Jo. Për sa kohë motori mbetet i fikur, karburanti i gabuar ndodhet vetëm në rezervuar dhe mund të nxirret. Çdo ndezje e shpërndan në sistemin e karburantit. Përjashtimi i vetëm është lloji i gabuar i benzinës, për shembull E10 në vend të E5 në një automjet të miratuar.",

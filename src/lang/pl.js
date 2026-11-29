@@ -128,6 +128,8 @@ I18N.pl = {
   "rating.by": "<strong>90 opinii</strong> o firmie partnerskiej w Bawarii",
   "rating.read": "Przeczytaj opinie w Google",
   "rating.fine": "Stan: listopad 2026. Liczby pochodzą z profili Google naszych partnerów. Tam można przeczytać każdą opinię.",
+  "rating.team": "Tankdoktor to młoda usługa firmy Bukalemun Studios. Zlecenia wykonują doświadczone firmy partnerskie; gwiazdki powyżej to ich opinie, nie nasze. My odbieramy telefon, wysyłamy najbliższą ekipę i pilnujemy każdego zlecenia, aż ruszysz w dalszą drogę.",
+  "rating.help": "Złe paliwo, czy to benzyna w dieslu, diesel w aucie benzynowym, czy AdBlue w zbiorniku diesla: nasze pogotowie paliwowe jest dostępne całą dobę jako mobilna pomoc drogowa. Ekipa partnerska wypompowuje paliwo na miejscu i płucze układ paliwowy, zwykle bez lawety.",
   "faq.h": "Częste pytania",
   "faq.q1": "Czy po zatankowaniu złego paliwa mogę jechać dalej?",
   "faq.a1": "Nie. Dopóki silnik jest wyłączony, złe paliwo zostaje w baku i można je wypompować. Każde uruchomienie rozprowadza je po układzie paliwowym. Jedyny wyjątek to zły rodzaj benzyny, na przykład E10 zamiast E5 w aucie z dopuszczeniem.",

@@ -128,6 +128,8 @@ I18N.ro = {
   "rating.by": "<strong>90 de recenzii</strong> pentru firma parteneră din Bavaria",
   "rating.read": "Citiți recenziile pe Google",
   "rating.fine": "Situația din noiembrie 2026. Cifrele provin din profilurile Google ale firmelor noastre partenere. Acolo puteți citi fiecare recenzie.",
+  "rating.team": "Tankdoktor este un serviciu nou al Bukalemun Studios. Intervențiile sunt făcute de firme partenere cu experiență; stelele de mai sus sunt recenziile lor, nu ale noastre. Noi preluăm apelul, trimitem echipa cea mai apropiată și urmărim fiecare intervenție până când porniți din nou la drum.",
+  "rating.help": "Combustibil greșit, fie benzină în diesel, motorină într-o mașină pe benzină sau AdBlue în rezervorul de motorină: serviciul nostru de urgență este disponibil non-stop ca asistență rutieră mobilă. Echipa parteneră golește rezervorul pe loc și spală sistemul de alimentare, de obicei fără tractare.",
   "faq.h": "Întrebări frecvente",
   "faq.q1": "Pot să merg mai departe după ce am alimentat greșit?",
   "faq.a1": "Nu. Cât timp motorul rămâne oprit, combustibilul greșit stă doar în rezervor și poate fi scos. Fiecare pornire îl răspândește în sistemul de alimentare. Singura excepție este tipul greșit de benzină, de exemplu E10 în loc de E5 la o mașină aprobată.",
