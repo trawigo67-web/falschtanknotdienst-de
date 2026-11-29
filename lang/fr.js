@@ -128,6 +128,8 @@ I18N.fr = {
   "rating.by": "<strong>90 avis</strong> sur l'entreprise partenaire en Bavière",
   "rating.read": "Lire les avis sur Google",
   "rating.fine": "Situation en novembre 2026. Les chiffres proviennent des profils Google de nos entreprises partenaires. Vous pouvez y lire chaque avis.",
+  "rating.team": "Tankdoktor est un jeune service de Bukalemun Studios. Les interventions sont assurées par des entreprises partenaires expérimentées ; les étoiles ci-dessus sont leurs avis, pas les nôtres. Nous prenons votre appel, envoyons l'équipe la plus proche et suivons chaque intervention jusqu'à ce que vous repreniez la route.",
+  "rating.help": "Erreur de carburant, qu'il s'agisse d'essence dans un diesel, de diesel dans une voiture essence ou d'AdBlue dans le réservoir de diesel : notre service d'urgence est joignable 24 h/24 comme dépannage mobile. L'équipe partenaire vidange le réservoir sur place et rince le circuit de carburant, le plus souvent sans remorquage.",
   "faq.h": "Questions fréquentes",
   "faq.q1": "Puis-je continuer à rouler après une erreur de carburant ?",
   "faq.a1": "Non. Tant que le moteur reste à l'arrêt, le mauvais carburant reste dans le réservoir et peut être pompé. Chaque démarrage le répartit dans le circuit de carburant. La seule exception est le mauvais type d'essence, par exemple de l'E10 au lieu de l'E5 dans un véhicule homologué.",

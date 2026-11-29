@@ -128,6 +128,8 @@ I18N.it = {
   "rating.by": "<strong>90 recensioni</strong> sull'azienda partner in Baviera",
   "rating.read": "Leggi le recensioni su Google",
   "rating.fine": "Dati aggiornati a novembre 2026. I numeri provengono dai profili Google delle nostre aziende partner. Lì può leggere ogni recensione.",
+  "rating.team": "Tankdoktor è un servizio giovane di Bukalemun Studios. Gli interventi sono svolti da aziende partner esperte; le stelle qui sopra sono le loro recensioni, non le nostre. Noi rispondiamo alla chiamata, inviamo la squadra più vicina e seguiamo ogni intervento finché non riparte.",
+  "rating.help": "Carburante sbagliato, che sia benzina in un diesel, diesel in un'auto a benzina o AdBlue nel serbatoio del diesel: il nostro servizio di emergenza è raggiungibile 24 ore su 24 come soccorso stradale mobile. La squadra partner svuota il serbatoio sul posto e lava l'impianto di alimentazione, di solito senza carro attrezzi.",
   "faq.h": "Domande frequenti",
   "faq.q1": "Posso proseguire dopo aver sbagliato carburante?",
   "faq.a1": "No. Finché il motore resta spento, il carburante sbagliato rimane nel serbatoio e si può aspirare. Ogni avviamento lo distribuisce nell'impianto di alimentazione. L'unica eccezione è il tipo di benzina sbagliato, per esempio E10 al posto di E5 in un veicolo omologato.",

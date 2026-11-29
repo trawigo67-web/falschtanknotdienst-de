@@ -128,6 +128,8 @@ I18N.es = {
   "rating.by": "<strong>90 reseñas</strong> de la empresa colaboradora en Baviera",
   "rating.read": "Leer las reseñas en Google",
   "rating.fine": "Datos de noviembre de 2026. Las cifras proceden de los perfiles de Google de nuestras empresas colaboradoras. Allí puede leer cada reseña.",
+  "rating.team": "Tankdoktor es un servicio joven de Bukalemun Studios. Las intervenciones las realizan empresas colaboradoras con experiencia; las estrellas de arriba son sus valoraciones, no las nuestras. Nosotros atendemos su llamada, enviamos al equipo más cercano y seguimos cada servicio hasta que usted vuelve a la carretera.",
+  "rating.help": "Combustible equivocado, ya sea gasolina en un diésel, diésel en un coche de gasolina o AdBlue en el depósito de diésel: nuestro servicio de urgencia está disponible las 24 horas como asistencia móvil en carretera. El equipo colaborador vacía el depósito en el lugar y limpia el sistema de combustible, normalmente sin grúa.",
   "faq.h": "Preguntas frecuentes",
   "faq.q1": "¿Puedo seguir conduciendo después de repostar mal?",
   "faq.a1": "No. Mientras el motor siga apagado, el combustible equivocado se queda en el depósito y se puede extraer. Cada arranque lo reparte por el sistema de combustible. La única excepción es el tipo de gasolina equivocado, por ejemplo E10 en lugar de E5 en un vehículo autorizado.",
