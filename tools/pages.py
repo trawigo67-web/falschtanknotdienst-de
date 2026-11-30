@@ -55,7 +55,7 @@ an der nächsten sicheren Stelle anhalten, Motor abstellen, nicht erneut starten
 <p><strong>Super Plus statt Super</strong> ist unkritisch, Sie haben nur mehr bezahlt. Auch <strong>Super statt Super Plus</strong> muss nicht abgepumpt werden: Der Klopfsensor stellt den Motor auf die niedrigere Oktanzahl ein. <strong>E10 statt E5</strong> ist unbedenklich, wenn Ihr Auto für E10 freigegeben ist; das steht in den Herstellerangaben. Ist es nicht freigegeben, tanken Sie möglichst bald ethanolarmen Kraftstoff nach und fragen Sie im Zweifel kurz bei uns nach.</p>
 <h2>Woran Sie den richtigen Kraftstoff erkennen</h2>
 <p>An der Form des Zeichens auf Zapfpistole und Tankklappe: Ein <strong>Kreis</strong> steht für Benzin (E5, E10), ein <strong>Quadrat</strong> für Diesel (B7). AdBlue gehört nur in den eigenen Einfüllstutzen, meist mit blauem Deckel.</p>
-<p>Wie Sie Verwechslungen künftig vermeiden, lesen Sie hier: <a href="/falsch-tanken-vermeiden/">Falsch tanken vermeiden</a>.</p>
+<p>Schon gefahren? Was dem Auto dann droht: <a href="/falsch-getankt-und-gefahren/">Falsch getankt und gefahren</a>. Wie Sie Verwechslungen künftig vermeiden: <a href="/falsch-tanken-vermeiden/">Falsch tanken vermeiden</a>.</p>
 <h2>Wer die Kosten trägt</h2>
 <p>In der Regel zahlt der Fahrer selbst; die Kfz-Haftpflicht springt meist nicht ein. Manche Schutzbriefe übernehmen einen Teil. Mehr dazu: <a href="/versicherung/">Zahlt die Versicherung?</a> und <a href="/kosten/">Was das Abpumpen kostet</a>.</p>
 """))
@@ -266,6 +266,33 @@ an der nächsten sicheren Stelle anhalten, Motor abstellen, nicht erneut starten
 """ + steps + """
 <p>Mehr dazu: <a href="/falsch-getankt/">Was Sie jetzt tun sollten</a> · <a href="/kosten/">Kosten</a> · <a href="/einsatzgebiet/koeln/">Falsch getankt in Köln</a></p>
 """))
+
+    P.append(dict(slug="falsch-getankt-und-gefahren", short="Falsch getankt und gefahren",
+        title="Falsch getankt und gefahren: Folgen, Schäden, was der ADAC rät | {brand}",
+        desc="Falsch getankt und schon gefahren? Was bei Benzin im Diesel, Diesel im Benziner und AdBlue im Tank am Auto kaputtgehen kann und was der ADAC rät. Sofort anhalten, Motor aus.",
+        h1="Falsch getankt und gefahren: was dem Auto droht",
+        lead="Sie haben den Fehler erst unterwegs bemerkt? Halten Sie an der nächsten sicheren Stelle an und stellen Sie den Motor ab. Wie groß der Schaden wird, hängt vom Kraftstoff ab und davon, wie lange der Motor lief.",
+        body=first + """
+<h2>Was der ADAC rät</h2>
+<ul>
+<li><strong>Tanken sofort abbrechen,</strong> sobald Ihnen der Irrtum auffällt.</li>
+<li><strong>Motor nicht starten, Zündung nicht einschalten.</strong></li>
+<li><strong>Fahrertür geschlossen lassen.</strong> Bei vielen modernen Autos läuft die empfindliche Vorförderpumpe schon an, wenn die Fahrertür geöffnet wird, spätestens beim Einschalten der Zündung.</li>
+<li><strong>In die Betriebsanleitung schauen.</strong> Dort steht, was der Hersteller für Ihr Modell vorschreibt.</li>
+<li><strong>Fehler erst während der Fahrt bemerkt?</strong> Sofort anhalten, wenn es sicher geht, und den Motor ausschalten.</li>
+</ul>
+<h2>Benzin im Diesel und gefahren</h2>
+<p>Das ist der teuerste Fall. Lief der Motor, kann laut ADAC der Austausch des gesamten Einspritzsystems nötig werden: Hochdruckpumpe, Injektoren, Leitungen und Tank. Das kostet mehrere tausend Euro. Haben sich Späne im Kraftstoffsystem gebildet, führt an der Reparatur kein Weg vorbei. War der Motor dagegen noch aus und die Menge klein, reicht oft das Abpumpen. Mehr dazu: <a href="/benzin-im-diesel/">Benzin statt Diesel</a>.</p>
+<h2>Diesel im Benziner und gefahren</h2>
+<p>Schäden an der Einspritzanlage und an der Abgasnachbehandlung sind nicht auszuschließen. Je nach Motor und Menge kann es reichen, vorsichtig weiterzufahren und immer wieder richtigen Kraftstoff nachzutanken. In anderen Fällen muss der Tank leer gepumpt werden. Welcher Weg für Ihr Auto gilt, sagt der Hersteller. Im Zweifel ist Abpumpen die sichere Lösung. Mehr dazu: <a href="/diesel-im-benziner/">Diesel statt Benzin</a>.</p>
+<h2>AdBlue im Dieseltank</h2>
+<p>War die Zündung noch aus, reicht meist eine gründliche Reinigung des Tanks. War sie eingeschaltet, kann AdBlue ins Einspritzsystem gelangen. Dann müssen Pumpen, Leitungen, Filter und Injektoren erneuert werden, und das wird teuer. Mehr dazu: <a href="/adblue-im-dieseltank/">AdBlue im Dieseltank</a>.</p>
+<h2>Warum frühes Anhalten Geld spart</h2>
+<p>Mit jeder Minute Laufzeit verteilt sich das Gemisch weiter im Kraftstoffsystem. Solange der falsche Kraftstoff nur im Tank ist, genügen Abpumpen und Spülen, bei uns ab %s € für Pkw. Den Festpreis für Ihren Fall erfahren Sie am Telefon. Mehr dazu: <a href="/kosten/">Kosten</a>.</p>
+<h2>Wer den Schaden zahlt</h2>
+<p>Abpumpen und Folgeschäden zahlt in der Regel, wer falsch getankt hat. Die Kfz-Versicherung springt meist nicht ein. Mehr dazu: <a href="/versicherung/">Zahlt die Versicherung?</a></p>
+<p><small>Fakten nach dem ADAC-Ratgeber „Falsch getankt? Das müssen Sie unbedingt beachten!“ (veröffentlicht am 26.08.2025), in eigenen Worten zusammengefasst.</small></p>
+""" % car + steps))
 
     P.append(dict(slug="falsch-tanken-vermeiden", short="Falsch tanken vermeiden",
         title="Falsch tanken vermeiden: Ursachen, Tipps und Irrtümer | {brand}",
