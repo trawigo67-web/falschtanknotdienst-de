@@ -141,3 +141,32 @@ ORTE = [
   "A46 und A44",
   ("An der niederländischen Grenze", "In den Kreis Heinsberg fährt das Team aus Würselen. Haben Sie kurz vor oder nach der Grenze falsch getankt, helfen wir auf deutscher Seite.")),
 ]
+
+# Weitere Städte und Gemeinden im Umkreis je Seite (Kreise und Nachbarstädte), damit auch kleinere Orte genannt sind.
+UMLAND = {
+ "bonn": "Alfter, Bornheim, Meckenheim, Rheinbach, Swisttal, Wachtberg, Bad Honnef und Königswinter",
+ "leverkusen": "Burscheid, Leichlingen, Langenfeld, Monheim am Rhein und Odenthal",
+ "bergisch-gladbach": "Burscheid, Kürten, Leichlingen, Odenthal, Overath, Rösrath und Wermelskirchen, also der ganze Rheinisch-Bergische Kreis",
+ "siegburg-troisdorf": "Eitorf, Hennef, Lohmar, Much, Neunkirchen-Seelscheid, Niederkassel, Ruppichteroth, Sankt Augustin, Windeck, Bad Honnef und Königswinter",
+ "euskirchen": "Bad Münstereifel, Blankenheim, Dahlem, Hellenthal, Kall, Mechernich, Nettersheim, Schleiden, Weilerswist und Zülpich, also der ganze Kreis Euskirchen",
+ "dueren": "Aldenhoven, Heimbach, Hürtgenwald, Inden, Jülich, Kreuzau, Langerwehe, Linnich, Merzenich, Nideggen, Niederzier, Nörvenich, Titz und Vettweiß, also der ganze Kreis Düren",
+ "koblenz": "Andernach, Bendorf, Mayen, Mülheim-Kärlich, Weißenthurm, Vallendar, Polch, Mendig, Münstermaifeld, Kobern-Gondorf, Lahnstein und Boppard",
+ "neuwied": "Bad Hönningen, Linz am Rhein, Unkel, Dierdorf, Puderbach, Rengsdorf, Asbach und Waldbreitbach",
+ "bad-neuenahr-ahrweiler": "Remagen, Sinzig, Grafschaft, Bad Breisig, Adenau, Altenahr, Niederzissen und Meckenheim",
+ "gummersbach": "Bergneustadt, Engelskirchen, Hückeswagen, Lindlar, Marienheide, Morsbach, Nümbrecht, Radevormwald, Reichshof, Waldbröl, Wiehl und Wipperfürth, also der ganze Oberbergische Kreis",
+ "duesseldorf": "Erkrath, Haan, Heiligenhaus, Hilden, Langenfeld, Mettmann, Monheim am Rhein, Ratingen, Velbert und Wülfrath, also der ganze Kreis Mettmann",
+ "wuppertal": "Schwelm, Ennepetal, Gevelsberg, Sprockhövel, Wülfrath, Velbert und Mettmann",
+ "solingen": "Langenfeld, Leichlingen, Monheim am Rhein, Erkrath, Mettmann, Wülfrath und Burscheid",
+ "remscheid": "Wermelskirchen, Radevormwald, Hückeswagen, Wipperfürth und Burscheid",
+ "essen": "Mülheim an der Ruhr, Oberhausen, Bottrop, Gladbeck, Gelsenkirchen, Velbert, Heiligenhaus und Hattingen",
+ "duisburg": "Moers, Dinslaken, Kamp-Lintfort, Neukirchen-Vluyn, Rheinberg, Voerde, Wesel, Hünxe und Xanten sowie Oberhausen und Mülheim an der Ruhr",
+ "bochum": "Herne, Witten, Hattingen, Sprockhövel, Castrop-Rauxel, Gelsenkirchen, Herten und Recklinghausen",
+ "dortmund": "Bergkamen, Bönen, Fröndenberg, Holzwickede, Kamen, Lünen, Schwerte, Selm, Unna und Werne, dazu Castrop-Rauxel, Herdecke, Hagen und Witten",
+ "neuss": "Dormagen, Grevenbroich, Jüchen, Kaarst, Korschenbroich, Meerbusch und Rommerskirchen, also der ganze Rhein-Kreis Neuss",
+ "krefeld": "Brüggen, Grefrath, Kempen, Nettetal, Niederkrüchten, Schwalmtal, Tönisvorst, Viersen und Willich, dazu Meerbusch und Moers",
+ "moenchengladbach": "Viersen, Willich, Schwalmtal, Niederkrüchten, Korschenbroich, Jüchen, Erkelenz, Wegberg und Grevenbroich",
+ "aachen": "Alsdorf, Baesweiler, Eschweiler, Herzogenrath, Monschau, Roetgen, Simmerath, Stolberg und Würselen, also die ganze StädteRegion Aachen",
+ "eschweiler-stolberg": "Alsdorf, Langerwehe, Inden, Aldenhoven, Roetgen, Simmerath und Hürtgenwald",
+ "juelich": "Aldenhoven, Linnich, Titz, Niederzier, Inden und Elsdorf",
+ "kreis-heinsberg": "Erkelenz, Gangelt, Geilenkirchen, Heinsberg, Hückelhoven, Selfkant, Übach-Palenberg, Waldfeucht, Wassenberg und Wegberg, also alle zehn Städte und Gemeinden des Kreises",
+}

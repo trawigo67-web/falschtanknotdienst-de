@@ -278,14 +278,14 @@ an der nächsten sicheren Stelle anhalten, Motor abstellen, nicht erneut starten
             calls=["west"], service_area=[x.strip() for x in nachbarn.replace(" und ", ", ").split(",") if x.strip()][:6],
             body=first + """
 <h2>Wo wir in %s helfen</h2>
-<p>Wir kommen nach %s. Auch in der Umgebung sind wir im Einsatz: %s.</p>
+<p>Wir kommen nach %s. Auch in der Umgebung sind wir im Einsatz: %s.</p>%s
 <h2>%s</h2>
 <p>%s</p>
 <h2>Wie schnell wir da sind</h2>
 <p>Unsere Einsatzfahrzeuge sind in Köln, Haan und Würselen stationiert und oft schon unterwegs. Für diesen Ort ist der Standort %s am nächsten. Unsere Zentrale sieht per GPS, welches Fahrzeug gerade am besten liegt, und schickt genau dieses los. So sind wir %s bei Ihnen, je nach Verkehr und Auftragslage. Die Ankunftszeit und den Festpreis nennen wir Ihnen am Telefon, bevor wir losfahren.</p>
 <h2>Auf der Autobahn</h2>
 <p>Rund um %s verlaufen %s. Sind Sie nach dem Tanken schon losgefahren: an der nächsten sicheren Stelle anhalten, Motor aus, Warnblinker an, Warnweste anziehen und hinter die Schutzplanke gehen. Steht das Fahrzeug gefährlich, rufen Sie die Polizei unter 110. Auf Rastplätzen, Autohöfen und an Tankstellen pumpen wir direkt vor Ort ab.</p>
-""" % (E(name), E(teile), E(nachbarn), E(bh), E(bt), E(base), orte.ZEIT[zeit], E(name), E(bahn)) + steps + """
+""" % (E(name), E(teile), E(nachbarn), ("\n<h2>Städte und Gemeinden im Umkreis</h2>\n<p>Wir fahren auch diese Orte an: %s. Ihr Ort steht nicht dabei? Rufen Sie an, wir sagen Ihnen sofort, ob wir kommen können.</p>" % E(orte.UMLAND[slug]) if slug in orte.UMLAND else ""), E(bh), E(bt), E(base), orte.ZEIT[zeit], E(name), E(bahn)) + steps + """
 <p>Mehr dazu: <a href="/falsch-getankt/">Was Sie jetzt tun sollten</a> · <a href="/kosten/">Kosten</a> · <a href="/einsatzgebiet/">Alle Orte im Einsatzgebiet</a></p>
 """))
 
