@@ -52,9 +52,10 @@ an der nächsten sicheren Stelle anhalten, Motor abstellen, nicht erneut starten
 <li><a href="/transporter-lkw/"><strong>Transporter und Lkw</strong><span>Auch große Tanks, auch AdBlue.</span></a></li>
 </ul>
 <h2>Was nicht so schlimm ist</h2>
-<p><strong>Super Plus statt Super</strong> ist unkritisch, Sie haben nur mehr bezahlt. <strong>E10 statt E5</strong> ist unbedenklich, wenn Ihr Auto für E10 freigegeben ist; das steht in den Herstellerangaben. Ist es nicht freigegeben, tanken Sie möglichst bald ethanolarmen Kraftstoff nach und fragen Sie im Zweifel kurz bei uns nach.</p>
+<p><strong>Super Plus statt Super</strong> ist unkritisch, Sie haben nur mehr bezahlt. Auch <strong>Super statt Super Plus</strong> muss nicht abgepumpt werden: Der Klopfsensor stellt den Motor auf die niedrigere Oktanzahl ein. <strong>E10 statt E5</strong> ist unbedenklich, wenn Ihr Auto für E10 freigegeben ist; das steht in den Herstellerangaben. Ist es nicht freigegeben, tanken Sie möglichst bald ethanolarmen Kraftstoff nach und fragen Sie im Zweifel kurz bei uns nach.</p>
 <h2>Woran Sie den richtigen Kraftstoff erkennen</h2>
 <p>An der Form des Zeichens auf Zapfpistole und Tankklappe: Ein <strong>Kreis</strong> steht für Benzin (E5, E10), ein <strong>Quadrat</strong> für Diesel (B7). AdBlue gehört nur in den eigenen Einfüllstutzen, meist mit blauem Deckel.</p>
+<p>Wie Sie Verwechslungen künftig vermeiden, lesen Sie hier: <a href="/falsch-tanken-vermeiden/">Falsch tanken vermeiden</a>.</p>
 <h2>Wer die Kosten trägt</h2>
 <p>In der Regel zahlt der Fahrer selbst; die Kfz-Haftpflicht springt meist nicht ein. Manche Schutzbriefe übernehmen einen Teil. Mehr dazu: <a href="/versicherung/">Zahlt die Versicherung?</a> und <a href="/kosten/">Was das Abpumpen kostet</a>.</p>
 """))
@@ -264,6 +265,40 @@ an der nächsten sicheren Stelle anhalten, Motor abstellen, nicht erneut starten
 <p>Sie kommen über die Grenze und haben in Deutschland falsch getankt? Kein Problem: Wir helfen jedem Fahrzeug in unserem Einsatzgebiet, egal woher es kommt. Den Festpreis erfahren Sie am Telefon, bevor wir losfahren.</p>
 """ + steps + """
 <p>Mehr dazu: <a href="/falsch-getankt/">Was Sie jetzt tun sollten</a> · <a href="/kosten/">Kosten</a> · <a href="/einsatzgebiet/koeln/">Falsch getankt in Köln</a></p>
+"""))
+
+    P.append(dict(slug="falsch-tanken-vermeiden", short="Falsch tanken vermeiden",
+        title="Falsch tanken vermeiden: Ursachen, Tipps und Irrtümer | {brand}",
+        desc="Warum falsch getankt wird und wie Sie es vermeiden: Zapfsäulen mit vielen Sorten, fremde Autos, Reservekanister, Diesel-Namen im Ausland und häufige Irrtümer.",
+        h1="Falsch tanken vermeiden",
+        lead="Falsch getankt wird selten aus Leichtsinn. Meist kommen ein fremdes Auto, eine unübersichtliche Zapfsäule und ein Moment Ablenkung zusammen. Wer die typischen Fallen kennt, greift seltener daneben.",
+        body="""<h2>Warum es passiert</h2>
+<ul>
+<li><strong>Viele Sorten an einer Säule.</strong> Hängen mehrere Zapfpistolen dicht nebeneinander, ist der Griff zur falschen schnell passiert.</li>
+<li><strong>Werbung statt Sortenname.</strong> Große Aufkleber auf der Pistole und Fantasienamen der Premiumsorten verraten nicht auf den ersten Blick, ob Benzin oder Diesel dahintersteckt.</li>
+<li><strong>Ein fremdes Auto.</strong> Bei Mietwagen, Carsharing und Firmenwagen fehlt die Routine. Moderne Diesel klingen zudem fast wie Benziner.</li>
+<li><strong>Kein Schutz am Stutzen.</strong> Die meisten Diesel haben einen Fehlbetankungsschutz, viele Benziner nicht. Die dickere Dieselpistole lässt sich dort oft trotzdem einführen.</li>
+</ul>
+<h2>So beugen Sie vor</h2>
+<ol>
+<li><strong>Erst lesen, dann tanken.</strong> Vergleichen Sie den Sortennamen an der Säule mit dem Zeichen in der Tankklappe: ein Kreis steht für Benzin, ein Quadrat für Diesel.</li>
+<li><strong>Bei fremden Autos vorher klären.</strong> Welcher Kraftstoff passt, steht in der Tankklappe, im Fahrzeugschein (Feld P.3) und im Mietvertrag.</li>
+<li><strong>Kleine oder fehlende Angabe am Tankdeckel?</strong> Kleben Sie sich einen gut lesbaren Hinweis in die Tankklappe.</li>
+</ol>
+<h2>Reservekanister und AdBlue</h2>
+<p>Kanister mit dünnem Einfüllrohr passen in Benzin- und in Dieselstutzen. Beschriften Sie den Kanister oder nehmen Sie im Zweifel einen anderen. Dasselbe gilt für AdBlue aus dem 5- oder 10-Liter-Kanister: Ohne Schutz am Stutzen landet es leicht im Dieseltank. Der umgekehrte Fall ist selten, weil der AdBlue-Stutzen mit 19,75 mm schmaler ist als die Zapfpistolen für Benzin (21 mm) und Diesel (25 mm). Mehr dazu: <a href="/adblue-im-dieseltank/">AdBlue im Dieseltank</a>.</p>
+<h2>Im Ausland heißt Diesel anders</h2>
+<p>An der Zapfsäule steht dann zum Beispiel Gasóleo, Gazole, Nafta oder Mazot. Verlassen Sie sich auf die Zeichen, die in der EU einheitlich sind: Kreis für Benzin, Quadrat für Diesel.</p>
+<h2>Häufige Irrtümer</h2>
+<ul>
+<li><strong>„Ein bisschen Benzin schadet dem Diesel nicht.“</strong> Das galt für alte Vorkammer- und Wirbelkammer-Diesel. Für heutige Direkteinspritzer gilt es nicht mehr, hier kann schon wenig Benzin teuer werden. Mehr dazu: <a href="/benzin-im-diesel/">Benzin statt Diesel</a>.</li>
+<li><strong>„Super Plus bringt mehr Leistung.“</strong> Nein. Es schadet nicht, Sie haben nur mehr bezahlt.</li>
+<li><strong>„Super statt Super Plus muss abgepumpt werden.“</strong> Nein. Der Klopfsensor stellt den Motor auf die niedrigere Oktanzahl ein. Nur sehr alte Autos ohne Klopfsensor sollten Sie bis zum nächsten Tanken schonen: nicht Vollgas, nicht steil bergauf, kein Anhänger.</li>
+<li><strong>„E10 ist immer ein Problem.“</strong> Die allermeisten Autos sind für E10 freigegeben, dann ist es unbedenklich. Ohne Freigabe fragen Sie den Hersteller: Je nach Menge reicht es, mit Super Plus nachzutanken, oder der Tank muss abgepumpt werden.</li>
+</ul>
+<h2>Wenn es doch passiert ist</h2>
+<p>Motor aus lassen, Zündung nicht einschalten und die Fahrertür möglichst geschlossen halten, weil bei vielen Autos schon dann die Kraftstoffpumpe anläuft. Dann anrufen. Alle Schritte: <a href="/falsch-getankt/">Falsch getankt: was tun?</a></p>
+<p><small>Fakten nach dem ADAC-Ratgeber „Falsch getankt? Das müssen Sie unbedingt beachten!“ (veröffentlicht am 26.08.2025), in eigenen Worten zusammengefasst.</small></p>
 """))
 
     import orte
