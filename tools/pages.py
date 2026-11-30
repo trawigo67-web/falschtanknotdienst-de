@@ -1,8 +1,8 @@
 """Unterseiten für die Google-Suche: Ratgeber zu den Fällen, Kosten und das Einsatzgebiet (Köln, Würselen, NRW).
 
 Jede Seite ist eine eigene Adresse mit eigenem Titel, eigener Beschreibung und echtem Inhalt, der ohne JavaScript
-lesbar ist. Ortsseiten gibt es nur für Köln und Würselen, jede mit eigenem Inhalt zum Ort (keine Städteseiten nur mit
-ausgetauschtem Ortsnamen: Google wertet das als Brückenseiten).
+lesbar ist. Ortsseiten: Köln und Würselen hier, weitere Orte in tools/orte.py. Jede Seite braucht eigenen Inhalt zum Ort (Stadtteile,
+Nachbarorte, Autobahnen, Anfahrt); Seiten nur mit ausgetauschtem Ortsnamen wertet Google als Brückenseiten.
 Fakten zu Sofortmaßnahmen, Fällen und Versicherung: ADAC-Ratgeber „Falsch getankt?“ (Stand November 2026).
 """
 import html as htmlmod
@@ -266,6 +266,29 @@ an der nächsten sicheren Stelle anhalten, Motor abstellen, nicht erneut starten
 <p>Mehr dazu: <a href="/falsch-getankt/">Was Sie jetzt tun sollten</a> · <a href="/kosten/">Kosten</a> · <a href="/einsatzgebiet/koeln/">Falsch getankt in Köln</a></p>
 """))
 
+    import orte
+    cards = []
+    for slug, name, base, zeit, teile, nachbarn, bahn, (bh, bt) in orte.ORTE:
+        cards.append('<li><a href="/einsatzgebiet/%s/"><strong>%s</strong><span>%s</span></a></li>' % (slug, E(name), E("Auch " + nachbarn)))
+        P.append(dict(key="west", ort=True, slug="einsatzgebiet/" + slug, short=name,
+            h1="Falsch getankt in " + name,
+            title="Falsch getankt in %s? Tank abpumpen vor Ort, 24/7 | {brand}" % name,
+            desc="Falsch getankt in %s: Motor aus lassen und anrufen. Wir pumpen den Tank direkt vor Ort ab, rund um die Uhr unter %s. Festpreis vorab." % (name, W),
+            lead="Sie stehen in %s mit dem falschen Kraftstoff im Tank? Lassen Sie den Motor aus und rufen Sie an. Wir kommen zur Tankstelle, auf den Parkplatz oder vor Ihre Haustür." % name,
+            calls=["west"], service_area=[x.strip() for x in nachbarn.replace(" und ", ", ").split(",") if x.strip()][:6],
+            body=first + """
+<h2>Wo wir in %s helfen</h2>
+<p>Wir kommen nach %s. Auch in der Umgebung sind wir im Einsatz: %s.</p>
+<h2>%s</h2>
+<p>%s</p>
+<h2>Wie schnell wir da sind</h2>
+<p>Unsere Einsatzfahrzeuge sind in Köln, Haan und Würselen stationiert und oft schon unterwegs. Für diesen Ort ist der Standort %s am nächsten. Unsere Zentrale sieht per GPS, welches Fahrzeug gerade am besten liegt, und schickt genau dieses los. So sind wir %s bei Ihnen, je nach Verkehr und Auftragslage. Die Ankunftszeit und den Festpreis nennen wir Ihnen am Telefon, bevor wir losfahren.</p>
+<h2>Auf der Autobahn</h2>
+<p>Rund um %s verlaufen %s. Sind Sie nach dem Tanken schon losgefahren: an der nächsten sicheren Stelle anhalten, Motor aus, Warnblinker an, Warnweste anziehen und hinter die Schutzplanke gehen. Steht das Fahrzeug gefährlich, rufen Sie die Polizei unter 110. Auf Rastplätzen, Autohöfen und an Tankstellen pumpen wir direkt vor Ort ab.</p>
+""" % (E(name), E(teile), E(nachbarn), E(bh), E(bt), E(base), orte.ZEIT[zeit], E(name), E(bahn)) + steps + """
+<p>Mehr dazu: <a href="/falsch-getankt/">Was Sie jetzt tun sollten</a> · <a href="/kosten/">Kosten</a> · <a href="/einsatzgebiet/">Alle Orte im Einsatzgebiet</a></p>
+"""))
+
     P.append(dict(slug="einsatzgebiet", short="Einsatzgebiet",
         title="Einsatzgebiet: Köln, Würselen und NRW | {brand}",
         desc="Standort Köln: Abpumpen bei Falschbetankung in Köln, Würselen und ganz NRW, rund um die Uhr unter %s. Partnerteams in Rhein-Main und Bayern." % W,
@@ -274,6 +297,11 @@ an der nächsten sicheren Stelle anhalten, Motor abstellen, nicht erneut starten
         body="""<ul class="pg-cards">
 <li><a href="/einsatzgebiet/koeln/"><strong>Köln</strong><span>Alle Stadtbezirke und das Umland, zum Beispiel Leverkusen, Bergisch Gladbach und Bonn</span></a></li>
 <li><a href="/einsatzgebiet/wuerselen/"><strong>Würselen</strong><span>Würselen, Aachen und die Nachbarorte der StädteRegion Aachen</span></a></li>
+</ul>
+<h2>Weitere Orte rund um Köln, Haan und Würselen</h2>
+<p>Unsere Einsatzfahrzeuge sind in Köln, Haan und Würselen stationiert. Die Zentrale verfolgt alle Fahrzeuge per GPS und schickt das los, das gerade am nächsten ist. Die meisten Orte erreichen wir so in einer halben bis einer Stunde, je nach Verkehr und Auftragslage.</p>
+<ul class="pg-cards">
+""" + "\n".join(cards) + """
 </ul>
 <h2>Ganz Nordrhein-Westfalen</h2>
 <p>Auch in Düsseldorf, Dortmund, Essen, Duisburg, Bochum, Wuppertal, Gelsenkirchen, Mönchengladbach, Krefeld, Solingen und den Orten dazwischen sind wir für Sie da.</p>
@@ -348,7 +376,7 @@ def render(cfg, p, base_css, theme, url, canon_base, display, brand_html, all_pa
         ld.append({"@context": "https://schema.org", "@type": "WebPage", "name": p["h1"], "url": canon, "inLanguage": "de",
                    "publisher": {"@type": "Organization", "name": display, "url": canon_base}})
     crumb_html = " › ".join('<a href="%s">%s</a>' % (h, E(n)) for n, h in crumbs) + " › " + E(p["short"])
-    more = "".join('<li><a href="/%s/">%s</a></li>' % (q["slug"], E(q["short"])) for q in all_pages if q["slug"] != p["slug"])
+    more = "".join('<li><a href="/%s/">%s</a></li>' % (q["slug"], E(q["short"])) for q in all_pages if q["slug"] != p["slug"] and not q.get("ort"))
     sticky_tel = cfg["regions"][p["calls"][0]]["tel"] if p.get("calls") else cfg["regions"]["west"]["tel"]
     sticky_num = cfg["regions"][p["calls"][0]]["num"] if p.get("calls") else cfg["regions"]["west"]["num"]
     sticky_lbl = "Jetzt anrufen: %s" % sticky_num if p.get("calls") else "Anrufen (Köln und NRW): %s" % sticky_num
