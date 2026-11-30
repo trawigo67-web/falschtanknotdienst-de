@@ -212,6 +212,16 @@ def build(cfg, mode, out):
               .replace("{{DISPLAY}}", htmlmod.escape(display)).replace("{{THEME}}", theme))
     (out / "admin").mkdir(exist_ok=True)
     (out / "admin" / "index.html").write_text(adm, encoding="utf-8")
+    # Auftragsrechner für den Einsatz (nicht in Sitemap, für Suchmaschinen gesperrt)
+    (out / "auftrag").mkdir(exist_ok=True)
+    auf = (ROOT / "src/auftrag.html").read_text(encoding="utf-8")
+    auf = auf.replace("{{ICON180}}", "/brand/%s/icon-180.png" % theme).replace("{{ICON192}}", "/brand/%s/icon-192.png" % theme)
+    (out / "auftrag" / "index.html").write_text(auf, encoding="utf-8")
+    (out / "auftrag" / "manifest.webmanifest").write_text(json.dumps({
+        "name": "Auftragsrechner", "short_name": "Auftrag", "start_url": "/auftrag/", "scope": "/auftrag/", "display": "standalone",
+        "background_color": "#0B2545", "theme_color": "#0B2545", "lang": "de",
+        "icons": [{"src": "/brand/%s/icon-192.png" % theme, "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+                  {"src": "/brand/%s/icon-512.png" % theme, "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}]}, ensure_ascii=False), encoding="utf-8")
     # Sprachpakete, die erst bei Bedarf geladen werden
     (out / "lang").mkdir(exist_ok=True)
     for code, text in packs.items():
@@ -272,7 +282,7 @@ def build(cfg, mode, out):
         (out / "CNAME").write_text(cfg["domain"] + "\n", encoding="utf-8")
         (out / ".nojekyll").write_text("", encoding="utf-8")
         (out / "theme.txt").write_text(theme + "\n", encoding="utf-8")
-        (out / "robots.txt").write_text("User-agent: *\nAllow: /\nDisallow: /admin/\n" + ("\nSitemap: %ssitemap.xml\n" % url if canon_base == url else ""), encoding="utf-8")
+        (out / "robots.txt").write_text("User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /auftrag/\n" + ("\nSitemap: %ssitemap.xml\n" % url if canon_base == url else ""), encoding="utf-8")
         nf = (ROOT / "src/404.html").read_text(encoding="utf-8")
         for k, v in rep.items():
             nf = nf.replace("{{%s}}" % k, v)
