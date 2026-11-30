@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auftragsrechner Falschbetankung</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B2545">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Auftrag">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="/brand/schwarz/icon-180.png">
+<link rel="icon" href="/brand/schwarz/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600;700&family=Sofia+Sans+Condensed:wght@700;800&display=swap">
+<style>
+/* Layout: eine Spalte am Telefon, ab 900px Eingaben links und Rechnung rechts (klebt mit). Unten am Telefon eine feste Leiste mit Gesamtpreis. */
+:root{
+  --paper:#F3F5F8; --surface:#FFFFFF; --ink:#0B1626; --muted:#5A6779; --line:#D5DBE4;
+  --night:#0B2545; --signal:#F5A800; --on-signal:#1B1400; --ok:#12714A;
+  --display:"Sofia Sans Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Sofia Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0A1220; --surface:#131E30; --ink:#EDF1F6; --muted:#9BA9BC; --line:#2A3850;
+    --night:#0E2B50; --signal:#FFB81F; --on-signal:#1B1400; --ok:#5AD3A0; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0A1220; --surface:#131E30; --ink:#EDF1F6; --muted:#9BA9BC; --line:#2A3850;
+  --night:#0E2B50; --signal:#FFB81F; --on-signal:#1B1400; --ok:#5AD3A0; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.45;padding-bottom:96px}
+header.top{background:var(--night);color:#fff;padding:18px 16px}
+header.top .in{max-width:1080px;margin:0 auto;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;justify-content:space-between}
+h1{font-family:var(--display);font-weight:800;font-size:1.75rem;line-height:1.1;margin:0;text-wrap:balance}
+header.top p{margin:0;color:#C9D6E8;font-size:.95rem}
+main{max-width:1080px;margin:0 auto;padding:16px;display:grid;gap:16px}
+section.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:14px}
+h2{font-family:var(--display);font-weight:700;font-size:1.3rem;margin:0;text-wrap:balance}
+.grid{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.grid .wide{grid-column:1/-1}
+label.f{display:grid;gap:4px;font-size:.9rem;color:var(--muted);font-weight:600;min-width:0}
+input[type=text],input[type=tel],input[type=email],input[type=date],input[type=time],input[type=number],select{
+  font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:11px 12px;width:100%;min-width:0;min-height:46px}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--signal);outline-offset:2px}
+.seg{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.seg label{position:relative;display:block}
+.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg label>span{display:grid;gap:2px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--paper);min-height:58px;align-content:center}
+.seg label>span b{font-weight:700}
+.seg label>span small{color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums}
+.seg input:checked + span{border-color:var(--signal);box-shadow:inset 0 0 0 2px var(--signal);background:var(--surface)}
+.seg input:focus-visible + span{outline:3px solid var(--signal);outline-offset:2px}
+.check{display:flex;gap:10px;align-items:center;font-weight:600;min-height:46px}
+.check input{width:22px;height:22px;accent-color:var(--signal);flex:none}
+.hint{font-size:.9rem;color:var(--muted);margin:0}
+.unit{position:relative}
+.unit input{padding-right:44px}
+.unit i{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-style:normal;color:var(--muted);font-size:.9rem;pointer-events:none}
+table.sum{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+table.sum td{padding:7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+table.sum td:last-child{text-align:right;white-space:nowrap;padding-left:12px}
+table.sum tr.sub td{border-bottom:0;color:var(--muted);padding-top:10px}
+table.sum tr.tot td{border-bottom:0;font-family:var(--display);font-weight:800;font-size:1.6rem;padding-top:4px}
+.empty{color:var(--muted)}
+.actions{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.btn{font:inherit;font-weight:700;border-radius:12px;padding:13px 14px;min-height:50px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center}
+.btn.primary{background:var(--signal);border-color:var(--signal);color:var(--on-signal)}
+.status{min-height:1.4em;font-size:.9rem;color:var(--ok);margin:0;font-weight:600}
+pre#msg{white-space:pre-wrap;word-break:break-word;font-family:var(--body);font-size:.95rem;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px;margin:0;font-variant-numeric:tabular-nums}
+details summary{cursor:pointer;font-weight:700;padding:6px 0}
+details .grid{margin-top:12px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--night);color:#fff;padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;z-index:5}
+.bar .t small{display:block;color:#C9D6E8;font-size:.8rem}
+.bar .t b{font-family:var(--display);font-size:1.6rem;font-weight:800;font-variant-numeric:tabular-nums}
+.bar .btn{min-height:46px;padding:10px 16px}
+@media (min-width:900px){
+  body{padding-bottom:24px}
+  main{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:start}
+  .col{display:grid;gap:16px}
+  .side{position:sticky;top:16px}
+  .bar{display:none}
+}
+@media (max-width:899px){.col{display:contents}}
+@media (max-width:420px){.grid{grid-template-columns:1fr}.actions{grid-template-columns:1fr}}
+#beleg{display:none}
+@media print{
+  header.top,main,.bar{display:none !important}
+  body{background:#fff;color:#000;padding:0;font-size:12pt}
+  #beleg{display:block;padding:0;color:#000}
+  #beleg h1{font-size:20pt;color:#000;margin:0 0 2pt}
+  #beleg h2{font-size:13pt;margin:14pt 0 4pt;border-bottom:1.5pt solid #000;padding-bottom:2pt}
+  #beleg .kopf{display:flex;justify-content:space-between;gap:12pt;border-bottom:2pt solid #000;padding-bottom:8pt}
+  #beleg .kopf p{margin:0}
+  #beleg table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  #beleg td{padding:4pt 0;border-bottom:.5pt solid #999;vertical-align:top}
+  #beleg td:last-child{text-align:right;white-space:nowrap;padding-left:10pt}
+  #beleg tr.tot td{font-weight:700;font-size:15pt;border-bottom:0}
+  #beleg tr.sub td{border-bottom:0}
+  #beleg .dl td:first-child{width:32%;color:#333}
+  #beleg .dl td:last-child{text-align:left;padding-left:0}
+  #beleg .klein{font-size:10pt;margin:6pt 0 0}
+  #beleg .sig{margin-top:36pt;display:flex;gap:24pt}
+  #beleg .sig div{flex:1;border-top:.75pt solid #000;padding-top:3pt;font-size:10pt}
+  @page{margin:14mm}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <h1>Auftragsrechner Falschbetankung</h1>
+  <p>Preise nach Auftragsformular, netto zuzüglich 19 % MwSt</p>
+</div></header>
+
+<main>
+<div class="col">
+  <section class="card" aria-labelledby="h-auf">
+    <h2 id="h-auf">Auftraggeber</h2>
+    <div class="grid">
+      <label class="f wide" for="name">Herr / Frau / Firma<input type="text" id="name" autocomplete="off"></label>
+      <label class="f" for="strasse">Straße<input type="text" id="strasse" autocomplete="off"></label>
+      <label class="f" for="ort">PLZ und Wohnort<input type="text" id="ort" autocomplete="off"></label>
+      <label class="f" for="tel">Telefon (für WhatsApp)<input type="tel" id="tel" inputmode="tel" autocomplete="off" placeholder="0170 1234567"></label>
+      <label class="f" for="mail">E-Mail<input type="email" id="mail" autocomplete="off"></label>
+      <label class="f" for="fzg">Fahrzeugtyp<input type="text" id="fzg" autocomplete="off"></label>
+      <label class="f" for="kz">Kennzeichen<input type="text" id="kz" autocomplete="off"></label>
+      <label class="f" for="quelle">Gefunden über<select id="quelle"><option value="">keine Angabe</option><option>Google</option><option>Empfehlung</option></select></label>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="h-zeit">
+    <h2 id="h-zeit">Einsatz</h2>
+    <div class="grid">
+      <label class="f" for="datum">Datum<input type="date" id="datum"></label>
+      <label class="f" for="zeit">Uhrzeit<input type="time" id="zeit"></label>
+    </div>
+    <label class="check" for="auto"><input type="checkbox" id="auto" checked><span>Zuschläge automatisch nach Datum und Uhrzeit setzen</span></label>
+    <div>
+      <p class="hint" style="margin-bottom:6px">Anfahrt</p>
+      <div class="seg" role="radiogroup" aria-label="Anfahrtszone">
+        <label><input type="radio" name="zone" value="1" checked><span><b>Zone 1</b><small>bis 30 min · <span data-p="zone1"></span></small></span></label>
+        <label><input type="radio" name="zone" value="2"><span><b>Zone 2</b><small>bis 60 min · <span data-p="zone2"></span></small></span></label>
+      </div>
+    </div>
+    <label class="f" for="extra"><span>Weitere angefangene 30 Minuten Anfahrt (je <span data-p="zoneExtra"></span>)</span>
+      <input type="number" id="extra" min="0" step="1" inputmode="numeric" value="0"></label>
+    <div>
+      <p class="hint" style="margin-bottom:6px">Zuschlag Uhrzeit</p>
+      <div class="seg" role="radiogroup" aria-label="Zuschlag Uhrzeit">
+        <label><input type="radio" name="abend" value="0" checked><span><b>Kein Zuschlag</b><small>vor 18 Uhr</small></span></label>
+        <label><input type="radio" name="abend" value="18"><span><b>Ab 18 Uhr</b><small><span data-p="ab18"></span></small></span></label>
+        <label><input type="radio" name="abend" value="22"><span><b>Ab 22 Uhr</b><small><span data-p="ab22"></span></small></span></label>
+      </div>
+    </div>
+    <label class="check" for="we"><input type="checkbox" id="we"><span>Wochenende (<span data-p="wochenende"></span>)</span></label>
+  </section>
+
+  <section class="card" aria-labelledby="h-arb">
+    <h2 id="h-arb">Arbeit vor Ort</h2>
+    <p class="hint">Abpumpen und Entsorgung: <span data-p="abpumpen"></span> je Liter</p>
+    <div class="grid">
+      <label class="f" for="lBenzin">Benzin abgepumpt<span class="unit"><input type="text" id="lBenzin" inputmode="decimal" value="0"><i>Liter</i></span></label>
+      <label class="f" for="lDiesel">Diesel abgepumpt<span class="unit"><input type="text" id="lDiesel" inputmode="decimal" value="0"><i>Liter</i></span></label>
+      <label class="f" for="lAdblue">AdBlue abgepumpt<span class="unit"><input type="text" id="lAdblue" inputmode="decimal" value="0"><i>Liter</i></span></label>
+    </div>
+    <label class="check" for="spuelung"><input type="checkbox" id="spuelung"><span>Spülung Tank / Filter / Schlauch (<span data-p="spuelung"></span>)</span></label>
+    <div class="grid">
+      <label class="f" for="lLief"><span>Kraftstoff geliefert (<span data-p="lieferung"></span> je Liter)</span><span class="unit"><input type="text" id="lLief" inputmode="decimal" value="0"><i>Liter</i></span></label>
+      <label class="f" for="liefArt">Sorte<select id="liefArt"><option>Diesel</option><option>Benzin</option></select></label>
+      <label class="f" for="sonstText">Sonstiges (Abschleppen, Batterie laden, kleine Reparatur)<input type="text" id="sonstText" autocomplete="off"></label>
+      <label class="f" for="sonstEur">Betrag Sonstiges, netto<span class="unit"><input type="text" id="sonstEur" inputmode="decimal" value="0"><i>€</i></span></label>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="h-zahl">
+    <h2 id="h-zahl">Zahlung</h2>
+    <div class="seg" role="radiogroup" aria-label="Zahlungsart">
+      <label><input type="radio" name="zahlung" value="Barzahlung" checked><span><b>Bar</b></span></label>
+      <label><input type="radio" name="zahlung" value="Kartenzahlung"><span><b>Karte</b></span></label>
+      <label><input type="radio" name="zahlung" value="PayPal"><span><b>PayPal</b></span></label>
+      <label><input type="radio" name="zahlung" value="Echtzeitüberweisung"><span><b>Echtzeit-Überweisung</b></span></label>
+    </div>
+  </section>
+
+  <section class="card">
+    <details>
+      <summary>Preise und Firmendaten ändern</summary>
+      <p class="hint">Änderungen bleiben nur auf diesem Gerät gespeichert.</p>
+      <div class="grid" id="settings"></div>
+      <div class="actions" style="margin-top:12px"><button class="btn" type="button" id="reset">Auf Formularpreise zurücksetzen</button></div>
+    </details>
+  </section>
+</div>
+
+<div class="col side">
+  <section class="card" aria-labelledby="h-sum">
+    <h2 id="h-sum">Rechnung</h2>
+    <table class="sum"><tbody id="rows"></tbody></table>
+    <div class="actions">
+      <a class="btn primary" id="wa" href="https://wa.me/" target="_blank" rel="noopener">An Kunden per WhatsApp</a>
+      <button class="btn" type="button" id="copy">Text kopieren</button>
+      <button class="btn" type="button" id="print">Beleg drucken oder als PDF sichern</button>
+    </div>
+    <p class="status" id="status" role="status"></p>
+    <h2 style="font-size:1.1rem">Nachricht an den Kunden</h2>
+    <pre id="msg"></pre>
+    <div class="actions"><button class="btn" type="button" id="neu">Neuer Auftrag</button></div>
+  </section>
+</div>
+</main>
+
+<article id="beleg" aria-hidden="true"></article>
+
+<div class="bar"><div class="t"><small>Gesamtpreis inkl. MwSt</small><b id="barTotal"></b></div><a class="btn primary" id="wa2" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a></div>
+
+<script>
+(function(){
+  var DEF = {zone1:200, zone2:300, zoneExtra:100, ab18:60, ab22:90, wochenende:90, abpumpen:2, spuelung:90, lieferung:3, mwst:19,
+    firma:"falschgetankt.info", adresse:"Rheinische Str. 28, 42781 Haan", telefon:"+49 (0)174 243 2222", paypal:"kontakt@falschgetankt.info", bank:"",
+    bestaetigung:"Bitte antworten Sie mit JA, um den Auftrag zu diesen Preisen zu bestätigen. Wir fahren los, sobald Ihre Bestätigung da ist.",
+    storno:"Sagen Sie ab, nachdem wir losgefahren sind, berechnen wir den Grundpreis der Anfahrt.",
+    haftung:"Unsere Leistungen beziehen sich ausschließlich auf die Tankentleerung. Für eventuelle Folgeschäden durch die Falschbetankung übernehmen wir keine Haftung."};
+  var LABEL = {zone1:"Grundpreis Zone 1 (bis 30 min)", zone2:"Grundpreis Zone 2 (bis 60 min)", zoneExtra:"Je weitere 30 min", ab18:"Zuschlag ab 18 Uhr", ab22:"Zuschlag ab 22 Uhr",
+    wochenende:"Zuschlag Wochenende", abpumpen:"Abpumpen und Entsorgung je Liter", spuelung:"Spülung", lieferung:"Lieferung Kraftstoff je Liter", mwst:"MwSt in %",
+    firma:"Firma", adresse:"Adresse", telefon:"Telefon", paypal:"PayPal-Adresse", bank:"Bankverbindung (für Überweisung)", bestaetigung:"Text: Bestätigung durch den Kunden", storno:"Text: Absage nach Abfahrt", haftung:"Text: Haftungshinweis"};
+  var TEXT = {firma:1, adresse:1, telefon:1, paypal:1, bank:1, bestaetigung:1, storno:1, haftung:1};
+  var KEY = "auftragsrechner-preise-v1";
+  var P = {};
+  function load(){ var s = {}; try { s = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch(e){ s = {}; }
+    for (var k in DEF) P[k] = (k in s) ? s[k] : DEF[k]; }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(P)); } catch(e){} }
+  function $(id){ return document.getElementById(id); }
+  function num(v){ var n = parseFloat(String(v).replace(/\s/g,"").replace(",", ".")); return isFinite(n) && n > 0 ? n : 0; }
+  var EUR = new Intl.NumberFormat("de-DE", {minimumFractionDigits:2, maximumFractionDigits:2});
+  function eur(n){ return EUR.format(Math.round(n * 100) / 100) + " €"; }
+  function lit(n){ return new Intl.NumberFormat("de-DE", {maximumFractionDigits:1}).format(n) + " l"; }
+  function radio(name){ var e = document.querySelector('input[name="' + name + '"]:checked'); return e ? e.value : ""; }
+  function setRadio(name, v){ var e = document.querySelector('input[name="' + name + '"][value="' + v + '"]'); if (e) e.checked = true; }
+
+  // Reine Rechenfunktion: Eingaben und Preise hinein, Positionen und Summen heraus.
+  function calc(i, p){
+    var rows = [];
+    rows.push([i.zone === "2" ? "Grundpreis Zone 2 (bis 60 min)" : "Grundpreis Zone 1 (bis 30 min)", i.zone === "2" ? p.zone2 : p.zone1]);
+    if (i.extra > 0) rows.push(["Weitere Anfahrt " + i.extra + " × 30 min", i.extra * p.zoneExtra]);
+    if (i.abend === "18") rows.push(["Zuschlag ab 18 Uhr", p.ab18]);
+    if (i.abend === "22") rows.push(["Zuschlag ab 22 Uhr", p.ab22]);
+    if (i.we) rows.push(["Zuschlag Wochenende", p.wochenende]);
+    [["Benzin", i.lBenzin], ["Diesel", i.lDiesel], ["AdBlue", i.lAdblue]].forEach(function(x){
+      if (x[1] > 0) rows.push(["Abpumpen und Entsorgung " + x[0] + " " + lit(x[1]) + " × " + eur(p.abpumpen), x[1] * p.abpumpen]); });
+    if (i.spuelung) rows.push(["Spülung Tank / Filter / Schlauch", p.spuelung]);
+    if (i.lLief > 0) rows.push(["Lieferung " + i.liefArt + " " + lit(i.lLief) + " × " + eur(p.lieferung), i.lLief * p.lieferung]);
+    if (i.sonstEur > 0) rows.push([i.sonstText ? "Sonstiges: " + i.sonstText : "Sonstiges", i.sonstEur]);
+    var netto = rows.reduce(function(a, r){ return a + r[1]; }, 0);
+    netto = Math.round(netto * 100) / 100;
+    var mwst = Math.round(netto * p.mwst) / 100;
+    return {rows: rows, netto: netto, mwst: mwst, gesamt: Math.round((netto + mwst) * 100) / 100};
+  }
+
+  function read(){
+    return {zone: radio("zone"), extra: Math.floor(num($("extra").value)), abend: radio("abend"), we: $("we").checked,
+      lBenzin: num($("lBenzin").value), lDiesel: num($("lDiesel").value), lAdblue: num($("lAdblue").value), spuelung: $("spuelung").checked,
+      lLief: num($("lLief").value), liefArt: $("liefArt").value, sonstText: $("sonstText").value.trim(), sonstEur: num($("sonstEur").value)};
+  }
+  function datumDE(){ var v = $("datum").value; if (!v) return ""; var a = v.split("-"); return a[2] + "." + a[1] + "." + a[0]; }
+  function autoZuschlag(){
+    if (!$("auto").checked) return;
+    var d = $("datum").value, t = $("zeit").value;
+    if (d){ var day = new Date(d + "T12:00:00").getDay(); $("we").checked = (day === 0 || day === 6); }
+    if (t){ var h = parseInt(t.split(":")[0], 10); setRadio("abend", (h >= 22 || h < 6) ? "22" : (h >= 18 ? "18" : "0")); }
+  }
+  function waNumber(){ var d = $("tel").value.replace(/[^\d+]/g, ""); if (!d) return "";
+    if (d.indexOf("+") === 0) d = d.slice(1); else if (d.indexOf("00") === 0) d = d.slice(2); else if (d.indexOf("0") === 0) d = "49" + d.slice(1);
+    return d.replace(/\D/g, ""); }
+  function message(r){
+    var L = [], z = radio("zahlung");
+    L.push("Auftrag " + P.firma + (datumDE() ? " vom " + datumDE() : "") + ($("zeit").value ? ", " + $("zeit").value + " Uhr" : ""));
+    var k = [$("name").value.trim(), $("strasse").value.trim(), $("ort").value.trim()].filter(Boolean).join(", ");
+    if (k) L.push("Auftraggeber: " + k);
+    var f = [$("fzg").value.trim(), $("kz").value.trim()].filter(Boolean).join(", ");
+    if (f) L.push("Fahrzeug: " + f);
+    L.push("");
+    r.rows.forEach(function(x){ L.push(x[0] + ": " + eur(x[1])); });
+    L.push("");
+    L.push("Nettopreis: " + eur(r.netto));
+    L.push("MwSt " + P.mwst + " %: " + eur(r.mwst));
+    L.push("Gesamtpreis: " + eur(r.gesamt));
+    L.push("Zahlung: " + z + ", sofort vor Ort");
+    if (z === "PayPal" && P.paypal) L.push("PayPal: " + P.paypal);
+    if (z === "Echtzeitüberweisung" && P.bank) L.push("Bankverbindung: " + P.bank);
+    L.push("");
+    L.push("Dies ist eine Auftragsbestätigung, keine Rechnung. Die Rechnung erhalten Sie nach dem Einsatz.");
+    [P.bestaetigung, P.storno, P.haftung].forEach(function(t){ if (t) L.push(t); });
+    L.push("");
+    L.push([P.firma, P.adresse, P.telefon ? "Tel. " + P.telefon : ""].filter(Boolean).join(" · "));
+    return L.join("\n");
+  }
+  function render(){
+    document.querySelectorAll("[data-p]").forEach(function(e){ e.textContent = eur(P[e.getAttribute("data-p")]); });
+    var r = calc(read(), P), tb = $("rows"); tb.textContent = "";
+    function tr(a, b, cls){ var t = document.createElement("tr"); if (cls) t.className = cls; var c1 = document.createElement("td"), c2 = document.createElement("td");
+      c1.textContent = a; c2.textContent = b; t.appendChild(c1); t.appendChild(c2); tb.appendChild(t); }
+    r.rows.forEach(function(x){ tr(x[0], eur(x[1])); });
+    tr("Nettopreis", eur(r.netto), "sub"); tr("MwSt " + P.mwst + " %", eur(r.mwst), "sub"); tr("Gesamtpreis", eur(r.gesamt), "tot");
+    $("barTotal").textContent = eur(r.gesamt);
+    var m = message(r); $("msg").textContent = m;
+    beleg(r);
+    var href = "https://wa.me/" + waNumber() + "?text=" + encodeURIComponent(m);
+    $("wa").href = href; $("wa2").href = href;
+  }
+  function el(tag, text, cls){ var e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
+  function beleg(r){
+    var b = $("beleg"); b.textContent = "";
+    var kopf = el("div", null, "kopf"), li = el("div"), re = el("div");
+    li.appendChild(el("h1", "Auftragsbestätigung")); li.appendChild(el("p", "Keine Rechnung. Die Rechnung erhalten Sie nach dem Einsatz."));
+    re.appendChild(el("p", P.firma)); re.appendChild(el("p", P.adresse)); if (P.telefon) re.appendChild(el("p", "Tel. " + P.telefon));
+    re.appendChild(el("p", (datumDE() || "") + ($("zeit").value ? ", " + $("zeit").value + " Uhr" : "")));
+    kopf.appendChild(li); kopf.appendChild(re); b.appendChild(kopf);
+    b.appendChild(el("h2", "Auftraggeber"));
+    var t = el("table", null, "dl"), tb = el("tbody"); t.appendChild(tb);
+    [["Herr / Frau / Firma","name"],["Straße","strasse"],["PLZ und Wohnort","ort"],["Telefon","tel"],["E-Mail","mail"],["Fahrzeugtyp","fzg"],["Kennzeichen","kz"],["Gefunden über","quelle"]].forEach(function(x){
+      var v = $(x[1]).value.trim(); if (!v && x[1] === "quelle") return; var row = el("tr"); row.appendChild(el("td", x[0])); row.appendChild(el("td", v)); tb.appendChild(row); });
+    b.appendChild(t);
+    b.appendChild(el("h2", "Leistungen (Nettopreise)"));
+    var t2 = el("table"), tb2 = el("tbody"); t2.appendChild(tb2);
+    function row(a, c, cls){ var x = el("tr", null, cls); x.appendChild(el("td", a)); x.appendChild(el("td", c)); tb2.appendChild(x); }
+    r.rows.forEach(function(x){ row(x[0], eur(x[1])); });
+    row("Nettopreis", eur(r.netto), "sub"); row("MwSt " + P.mwst + " %", eur(r.mwst), "sub"); row("Gesamtpreis", eur(r.gesamt), "tot");
+    b.appendChild(t2);
+    b.appendChild(el("h2", "Zahlung und Hinweise"));
+    var z = radio("zahlung"); b.appendChild(el("p", "Zahlung: " + z + ", sofort vor Ort." + (z === "PayPal" && P.paypal ? " PayPal: " + P.paypal : "") + (z === "Echtzeitüberweisung" && P.bank ? " Bankverbindung: " + P.bank : ""), "klein"));
+    [P.storno, P.haftung].forEach(function(x){ if (x) b.appendChild(el("p", x, "klein")); });
+    var sig = el("div", null, "sig"); sig.appendChild(el("div", "Ort, Datum")); sig.appendChild(el("div", "Unterschrift Auftraggeber")); b.appendChild(sig);
+  }
+  function buildSettings(){
+    var box = $("settings"); box.textContent = "";
+    Object.keys(DEF).forEach(function(k){
+      var l = document.createElement("label"); l.className = "f" + (TEXT[k] ? " wide" : ""); l.htmlFor = "set-" + k; l.textContent = LABEL[k];
+      var i = document.createElement("input"); i.type = "text"; i.id = "set-" + k; i.autocomplete = "off"; if (!TEXT[k]) i.inputMode = "decimal";
+      i.value = TEXT[k] ? P[k] : String(P[k]).replace(".", ",");
+      i.addEventListener("input", function(){ P[k] = TEXT[k] ? i.value.trim() : num(i.value); save(); render(); });
+      l.appendChild(i); box.appendChild(l); });
+  }
+  function now(){ var d = new Date(), z = function(n){ return (n < 10 ? "0" : "") + n; };
+    $("datum").value = d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate()); $("zeit").value = z(d.getHours()) + ":" + z(d.getMinutes()); }
+
+  load(); buildSettings(); now(); autoZuschlag(); render();
+  document.querySelector("main").addEventListener("input", function(e){
+    if (e.target.id === "datum" || e.target.id === "zeit" || e.target.id === "auto") autoZuschlag();
+    if (e.target.name === "abend" || e.target.id === "we") $("auto").checked = false;
+    if (!e.target.id || e.target.id.indexOf("set-") !== 0) render(); });
+  $("copy").addEventListener("click", function(){
+    var t = $("msg").textContent, s = $("status");
+    function ok(){ s.textContent = "Text kopiert."; } function no(){ s.textContent = "Kopieren nicht möglich. Bitte den Text unten markieren und kopieren."; }
+    try { navigator.clipboard.writeText(t).then(ok, no); } catch(e){ no(); } });
+  $("print").addEventListener("click", function(){ try { window.print(); } catch(e){ $("status").textContent = "Drucken ist hier nicht möglich. Bitte die Seite im Browser öffnen."; } });
+  $("reset").addEventListener("click", function(){ for (var k in DEF) P[k] = DEF[k]; save(); buildSettings(); render(); });
+  $("neu").addEventListener("click", function(){
+    ["name","strasse","ort","tel","mail","fzg","kz","sonstText"].forEach(function(id){ $(id).value = ""; });
+    ["lBenzin","lDiesel","lAdblue","lLief","sonstEur","extra"].forEach(function(id){ $(id).value = "0"; });
+    $("quelle").value = ""; $("spuelung").checked = false; $("auto").checked = true; setRadio("zone", "1"); setRadio("zahlung", "Barzahlung");
+    now(); autoZuschlag(); render(); $("status").textContent = "Neuer Auftrag angelegt."; window.scrollTo(0, 0); });
+  window.__calc = calc; window.__def = DEF;
+})();
+</script>
+</body>
+</html>
