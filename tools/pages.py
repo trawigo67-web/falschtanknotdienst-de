@@ -156,6 +156,8 @@ an der nächsten sicheren Stelle anhalten, Motor abstellen, nicht erneut starten
 </ul>
 <h2>Wenn die Tankstelle schuld sein könnte</h2>
 <p>Hat Tankstellenpersonal falsch getankt oder war die Zapfsäule falsch beschriftet, kann die Tankstelle haften. Das hängt vom Einzelfall und vom Nachweis ab. Machen Sie deshalb sofort Fotos von Zapfsäule, Zapfpistole und Beschilderung, heben Sie den Kassenbon auf und notieren Sie Zeugen.</p>
+<h2>Kulanz: Nachfragen lohnt sich</h2>
+<p>Auch wenn der Vertrag die Falschbetankung nicht abdeckt, helfen manche Versicherer langjährigen, schadenfreien Kunden aus Kulanz und übernehmen die Kosten ganz oder zum Teil. Einen Anspruch darauf gibt es nicht, und jede Versicherung entscheidet selbst. Rufen Sie Ihren Versicherer an, schildern Sie den Fall und fragen Sie ausdrücklich nach einer Kulanzregelung. Sprechen Sie uns am Telefon darauf an: Wir sagen Ihnen, welche Unterlagen Sie dafür brauchen, und geben Ihnen die Rechnung über den Einsatz mit.</p>
 <h2>Was Sie für die Versicherung festhalten sollten</h2>
 <ol>
 <li>Kassenbon mit Kraftstoffsorte und Menge</li>
@@ -327,6 +329,29 @@ an der nächsten sicheren Stelle anhalten, Motor abstellen, nicht erneut starten
 <p>Motor aus lassen, Zündung nicht einschalten und die Fahrertür möglichst geschlossen halten, weil bei vielen Autos schon dann die Kraftstoffpumpe anläuft. Dann anrufen. Alle Schritte: <a href="/falsch-getankt/">Falsch getankt: was tun?</a></p>
 <p><small>Fakten nach dem ADAC-Ratgeber „Falsch getankt? Das müssen Sie unbedingt beachten!“ (veröffentlicht am 26.08.2025), in eigenen Worten zusammengefasst.</small></p>
 """))
+
+    P.append(dict(slug="ueber-uns", short="Über uns",
+        title="Über uns: Zentrale, Partnerbetriebe und Grundsätze | {brand}",
+        desc="Wer Ihnen hilft, wenn Sie falsch getankt haben: eine Zentrale, die rund um die Uhr erreichbar ist, erfahrene Partnerbetriebe vor Ort und klare Grundsätze.",
+        h1="Wer Ihnen hilft, wenn Sie falsch getankt haben",
+        lead="Hinter diesem Service steht %s aus Köln. Wir nehmen Ihren Anruf an und schicken das Team los, das am schnellsten bei Ihnen ist. Vor Ort arbeiten erfahrene Partnerbetriebe." % E(cfg["company"]),
+        body="""<h2>Rund um die Uhr ein Mensch am Telefon</h2>
+<p>Tagsüber sitzt der Inhaber selbst in der Zentrale und nimmt Ihren Anruf an. Nachts hat unser Partnerbetrieb Bereitschaft. So erreichen Sie an jedem Tag und zu jeder Uhrzeit jemanden, der Ihnen sagt, wann Hilfe kommt und was sie kostet.</p>
+<h2>So arbeiten wir</h2>
+<p>Unsere Einsatzfahrzeuge sind in Köln, Haan und Würselen stationiert. Die Zentrale verfolgt alle Fahrzeuge per GPS und schickt das los, das gerade am besten liegt. Das Abpumpen übernehmen Partnerbetriebe. Die Google-Bewertungen auf unserer Startseite sind ihre Bewertungen, nicht unsere. Wir bleiben an jedem Auftrag dran, bis Sie weiterfahren.</p>
+<h2>Unsere Grundsätze</h2>
+<ul>
+<li><strong>Wer liegen bleibt, dem wird geholfen.</strong> Egal wo, egal wann.</li>
+<li><strong>Kein Kunde ist zu klein.</strong> Ob Kleinwagen, Motorrad oder Lkw: Jeder Auftrag ist uns gleich wichtig.</li>
+<li><strong>Zufriedenheit vor Umsatz.</strong> Sie erfahren den Festpreis, bevor wir losfahren, und entscheiden dann in Ruhe.</li>
+<li><strong>Ehrliche Auskunft.</strong> Können wir nicht schnell genug bei Ihnen sein, sagen wir Ihnen das am Telefon.</li>
+</ul>
+<h2>Der Inhaber</h2>
+<p>%s steht seit seinem zwölften Lebensjahr hinter der Ladentheke. Aus dieser Zeit stammt sein wichtigster Grundsatz: Erst kommt der Kunde, dann das Geschäft.</p>
+<h2>Versicherung und Kulanz</h2>
+<p>Manche Versicherer helfen langjährigen Kunden bei einer Falschbetankung aus Kulanz. Sprechen Sie uns am Telefon darauf an, wir erklären Ihnen, wie Sie vorgehen. Mehr dazu: <a href="/versicherung/">Zahlt die Versicherung?</a></p>
+<p>Mehr dazu: <a href="/einsatzgebiet/">Einsatzgebiet</a> · <a href="/kosten/">Kosten</a> · <a href="/falsch-getankt/">Was Sie jetzt tun sollten</a></p>
+""" % E(cfg["owner"])))
 
     import orte
     cards = []
