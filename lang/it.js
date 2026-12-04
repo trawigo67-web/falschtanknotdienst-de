@@ -51,6 +51,7 @@ I18N.it = {
   "cta.call": "Chiama ora",
   "cta.callask": "Chiama e chiedi",
   "hero.note": "L'intervento è eseguito dall'azienda partner della sua regione; il prezzo fisso le viene comunicato al telefono. Si trova in un altro Land? Chiami comunque.",
+  "call.anon": "<b>Importante:</b> per favore non chiami con numero nascosto. A causa dei numerosi tentativi di truffa non rispondiamo alle chiamate da numeri sconosciuti.",
   "facts.rating.t": "5,0 su Google",
   "facts.rating.s": "220 recensioni dei partner",
   "facts.hours.t": "24 ore su 24",

@@ -212,6 +212,11 @@ svg.fact-star{color:var(--brand-ab);fill:currentColor;stroke:none}
 .callpanel-more{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .callpanel-more .btn{padding:10px 8px;font-size:1rem;white-space:nowrap}
 .lbl-more{display:none}
+.anon-note{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;padding:12px 14px;border-radius:14px;background:#FFF1C9;color:#3B2700;box-shadow:inset 0 0 0 2px #E0A100;font:500 .9375rem/1.4 var(--font-body);text-align:start}
+.anon-note b{font-weight:800}
+.anon-note .ico{width:22px;height:22px;margin-top:1px;color:#B36B00}
+.sheet .anon-note{margin-top:10px}
+.sheet.is-wa .sheet-anon{display:none}
 .callpanel-note{order:4;font-size:.9375rem;line-height:1.4;color:var(--sign-muted)}
 .callpanel-soon{order:5;display:flex;align-items:center;gap:9px;width:fit-content;max-width:100%;min-height:44px;margin:-6px 0 -8px;font:600 .9375rem/1.25 var(--font-body);color:#fff;text-decoration:none}
 .soon-tag{display:inline-flex;align-items:center;flex:none;height:24px;padding:0 10px;border-radius:999px;font:800 .9375rem/1 var(--font-display);letter-spacing:.03em;vertical-align:middle}
@@ -774,6 +779,7 @@ html:root[data-theme="schwarz"]{--sign:#1D2124;--sign-hi:#2E3439;--sign-lo:#1114
           <span class="call-ico" aria-hidden="true"><svg class="ico"><use href="#i-phone"/></svg></span>
           <span class="btn-call-text"><span class="call-label" data-i18n="cta.call">Call now</span><span class="num">01521 130 35 70</span><span class="where" data-i18n="region.rm">Frankfurt and Rhine-Main</span></span>
         </a>
+        <p class="anon-note"><svg class="ico" aria-hidden="true"><use href="#i-warn"/></svg><span data-i18n="call.anon"><b>Important:</b> Please do not call with a withheld number. Because of many fraud attempts, we do not answer calls from unknown numbers.</span></p>
         <div class="callpanel-more">
           <a class="btn btn-ghost btn-wa-ghost" href="https://wa.me/4922039802403?text=Hallo%2C%20ich%20habe%20falsch%20getankt%20und%20brauche%20Hilfe.%20Mein%20Standort%3A%20" data-open-sheet="wa" rel="noopener">
             <svg class="ico" aria-hidden="true"><use href="#i-bubble"/></svg><span data-i18n="cta.wa">WhatsApp</span>
@@ -1105,6 +1111,7 @@ html:root[data-theme="schwarz"]{--sign:#1D2124;--sign-hi:#2E3439;--sign-lo:#1114
           <span class="call-ico" aria-hidden="true"><svg class="ico"><use href="#i-phone"/></svg></span>
           <span class="btn-call-text"><span class="call-label" data-i18n="cta.call">Call now</span><span class="num">01521 130 35 70</span><span class="where" data-i18n="region.rm">Frankfurt and Rhine-Main</span></span>
         </a>
+        <p class="anon-note"><svg class="ico" aria-hidden="true"><use href="#i-warn"/></svg><span data-i18n="call.anon"><b>Important:</b> Please do not call with a withheld number. Because of many fraud attempts, we do not answer calls from unknown numbers.</span></p>
         <div class="callpanel-more">
           <a class="btn btn-ghost btn-wa-ghost" href="https://wa.me/4922039802403?text=Hallo%2C%20ich%20habe%20falsch%20getankt%20und%20brauche%20Hilfe.%20Mein%20Standort%3A%20" data-open-sheet="wa" rel="noopener">
             <svg class="ico" aria-hidden="true"><use href="#i-bubble"/></svg><span data-i18n="cta.wa">WhatsApp</span>
@@ -1233,6 +1240,7 @@ html:root[data-theme="schwarz"]{--sign:#1D2124;--sign-hi:#2E3439;--sign-lo:#1114
     <a class="sheet-row" data-sheet-region="by" href="tel:+491704044555"><span class="sheet-where" data-i18n="region.by">Bavaria</span><span class="num">0170 404 45 55</span></a>
     <a class="sheet-row" data-sheet-region="rm" href="tel:+4915211303570"><span class="sheet-where" data-i18n="region.rm">Frankfurt and Rhine-Main</span><span class="num">01521 130 35 70</span></a>
     <a class="sheet-row sheet-row-other" data-sheet-region="other" href="tel:+4922039802403"><span class="sheet-where" data-i18n="region.other">Another federal state</span><span class="num">02203 980 24 03</span></a>
+    <p class="anon-note sheet-anon"><svg class="ico" aria-hidden="true"><use href="#i-warn"/></svg><span data-i18n="call.anon"><b>Important:</b> Please do not call with a withheld number. Because of many fraud attempts, we do not answer calls from unknown numbers.</span></p>
     <p class="sheet-note" data-i18n="sheet.note.call">Tap your area. Your phone then dials the right number.</p>
   </div>
 </div>
@@ -1340,6 +1348,7 @@ var I18N = {
     "cta.call": "Call now",
     "cta.callask": "Call and ask",
     "hero.note": "The call-out is handled by the partner company in your region; you hear the fixed price on the phone. In another federal state? Call us anyway.",
+    "call.anon": "<b>Important:</b> Please do not call with a withheld number. Because of many fraud attempts, we do not answer calls from unknown numbers.",
     "facts.rating.t": "5.0 on Google",
     "facts.rating.s": "220 partner reviews",
     "facts.hours.t": "Around the clock",
@@ -1509,6 +1518,7 @@ var I18N = {
     "cta.call": "Hemen ara",
     "cta.callask": "Arayıp sorun",
     "hero.note": "Müdahaleyi bölgenizdeki partner firma üstlenir; sabit fiyatı telefonda öğrenirsiniz. Başka bir eyalette misiniz? Yine de arayın.",
+    "call.anon": "<b>Önemli:</b> Lütfen gizli numarayla aramayın. Çok sayıda dolandırıcılık girişimi nedeniyle bilinmeyen numaralardan gelen aramaları açmıyoruz.",
     "facts.rating.t": "Google'da 5,0",
     "facts.rating.s": "220 partner değerlendirmesi",
     "facts.hours.t": "7 gün 24 saat",
@@ -1928,7 +1938,7 @@ var GEO_STATES = {"BE":["gqX}jeB_Cb@sGc@gGbA_AgAoI`Aw@rAaEwExFiAk@gB`HmCx@kBzEnA
 (function () {
   'use strict';
 
-  var CFG = {"regions": {"west": {"tel": "+4922039802403", "num": "02203 980 24 03", "wa": "4922039802403"}, "by": {"tel": "+491704044555", "num": "0170 404 45 55", "wa": "491704044555"}, "rm": {"tel": "+4915211303570", "num": "01521 130 35 70", "wa": "4915211303570"}}, "soon": {"rm": {"center": [50.1109, 8.6821], "radiusKm": 60}, "rm-hd": {"center": [49.44, 8.58], "radiusKm": 22, "region": "rm"}}, "price": {"car": "350", "camper": "450"}, "waText": "Hallo, ich habe falsch getankt und brauche Hilfe. Mein Standort: ", "packs": {"ar": "3796aa3d", "bg": "32831afd", "el": "13e5a379", "es": "2dd5f8aa", "fr": "c6652be1", "it": "70651591", "pl": "33433c72", "ro": "3cbea687", "ru": "39bc0f5d", "sq": "1e62c142", "uk": "b7a7ec3d"}, "langPages": true};
+  var CFG = {"regions": {"west": {"tel": "+4922039802403", "num": "02203 980 24 03", "wa": "4922039802403"}, "by": {"tel": "+491704044555", "num": "0170 404 45 55", "wa": "491704044555"}, "rm": {"tel": "+4915211303570", "num": "01521 130 35 70", "wa": "4915211303570"}}, "soon": {"rm": {"center": [50.1109, 8.6821], "radiusKm": 60}, "rm-hd": {"center": [49.44, 8.58], "radiusKm": 22, "region": "rm"}}, "price": {"car": "350", "camper": "450"}, "waText": "Hallo, ich habe falsch getankt und brauche Hilfe. Mein Standort: ", "packs": {"ar": "28c37cf1", "bg": "9732b434", "el": "807ef69f", "es": "f3b23329", "fr": "48771ea2", "it": "b85ec705", "pl": "a5039feb", "ro": "ce1d8c4f", "ru": "cfcf1f3d", "sq": "e2d3a446", "uk": "fc01f96b"}, "langPages": true};
   var doc = document;
   var root = doc.documentElement;
 

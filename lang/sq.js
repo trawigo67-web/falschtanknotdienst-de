@@ -51,6 +51,7 @@ I18N.sq = {
   "cta.call": "Telefononi tani",
   "cta.callask": "Telefononi dhe pyesni",
   "hero.note": "Ndërhyrjen e merr përsipër firma partnere në rajonin tuaj; çmimin fiks e mësoni në telefon. Ndodheni në një land tjetër federal? Telefononi gjithsesi.",
+  "call.anon": "<b>E rëndësishme:</b> ju lutemi mos telefononi me numër të fshehur. Për shkak të shumë përpjekjeve për mashtrim, nuk u përgjigjemi thirrjeve nga numra të panjohur.",
   "facts.rating.t": "5,0 në Google",
   "facts.rating.s": "220 vlerësime të partnerëve",
   "facts.hours.t": "24 orë në ditë",

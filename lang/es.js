@@ -51,6 +51,7 @@ I18N.es = {
   "cta.call": "Llamar ahora",
   "cta.callask": "Llamar y preguntar",
   "hero.note": "La intervención la realiza la empresa colaboradora de su región; el precio fijo se lo dicen por teléfono. ¿Está en otro estado federado? Llame de todos modos.",
+  "call.anon": "<b>Importante:</b> por favor, no llame con número oculto. Debido a los numerosos intentos de fraude, no atendemos llamadas de números desconocidos.",
   "facts.rating.t": "5,0 en Google",
   "facts.rating.s": "220 reseñas de socios",
   "facts.hours.t": "Las 24 horas",
