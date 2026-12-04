@@ -51,6 +51,7 @@ I18N.fr = {
   "cta.call": "Appeler maintenant",
   "cta.callask": "Appeler pour demander",
   "hero.note": "L'intervention est assurée par l'entreprise partenaire de votre région ; le prix fixe vous est annoncé au téléphone. Vous êtes dans un autre Land ? Appelez quand même.",
+  "call.anon": "<b>Important :</b> merci de ne pas appeler en numéro masqué. En raison de nombreuses tentatives de fraude, nous ne répondons pas aux appels de numéros inconnus.",
   "facts.rating.t": "5,0 sur Google",
   "facts.rating.s": "{{REVIEWS_TOTAL}} avis de nos partenaires",
   "facts.hours.t": "24 h/24",

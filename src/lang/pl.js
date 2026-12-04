@@ -51,6 +51,7 @@ I18N.pl = {
   "cta.call": "Zadzwoń teraz",
   "cta.callask": "Zadzwoń i zapytaj",
   "hero.note": "Interwencję przejmuje firma partnerska w Twoim regionie; stałą cenę poznasz przez telefon. Jesteś w innym kraju związkowym? Zadzwoń mimo to.",
+  "call.anon": "<b>Ważne:</b> prosimy nie dzwonić z zastrzeżonego numeru. Z powodu wielu prób oszustwa nie odbieramy połączeń z nieznanych numerów.",
   "facts.rating.t": "5,0 w Google",
   "facts.rating.s": "{{REVIEWS_TOTAL}} opinii o partnerach",
   "facts.hours.t": "Całą dobę",

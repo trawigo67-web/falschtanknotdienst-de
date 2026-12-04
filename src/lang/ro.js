@@ -51,6 +51,7 @@ I18N.ro = {
   "cta.call": "Sunați acum",
   "cta.callask": "Sunați și întrebați",
   "hero.note": "Intervenția o preia firma parteneră din regiunea dumneavoastră; prețul fix îl aflați la telefon. Sunteți în alt land federal? Sunați oricum.",
+  "call.anon": "<b>Important:</b> vă rugăm să nu sunați cu număr ascuns. Din cauza numeroaselor tentative de fraudă, nu răspundem la apelurile de la numere necunoscute.",
   "facts.rating.t": "5,0 pe Google",
   "facts.rating.s": "{{REVIEWS_TOTAL}} de recenzii ale partenerilor",
   "facts.hours.t": "Non-stop",
