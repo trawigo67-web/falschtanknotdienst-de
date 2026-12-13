@@ -600,3 +600,5 @@ svg{direction:ltr}
 
 .footer-guide{display:flex;flex-wrap:wrap;gap:8px 18px;padding-top:18px;padding-bottom:6px;font-size:.9375rem}
 .footer-guide a{color:inherit;opacity:.9}
+.footer-orte{padding-top:4px;font-size:.875rem}
+.footer-orte strong{font-weight:600}
