@@ -630,6 +630,9 @@ svg{direction:ltr}
 .vid-play:focus-visible{outline:3px solid var(--signal);outline-offset:-6px}
 .vid-label{position:absolute;left:50%;top:calc(50% + 58px);transform:translateX(-50%);max-width:90%;padding:8px 16px;border-radius:999px;background:rgba(23,24,26,.82);color:#fff;font:700 1rem/1.2 var(--font-body);text-align:center}
 .vid-box video{position:absolute;inset:0;width:100%;height:100%;display:block;background:#17181A}
+.ein-box{max-width:340px!important;aspect-ratio:9/16!important}
+.ein-more{text-align:center;margin:14px 0 0;font-weight:700}
+.ein-more a{color:var(--link)}
 @media (min-width:641px){.vid-box{max-width:880px;aspect-ratio:16/9}}
 @media (prefers-reduced-motion:reduce){.vid-btn{transition:none}}
 
@@ -801,6 +804,17 @@ html:root[data-theme="schwarz"]{--sign:#1D2124;--sign-hi:#2E3439;--sign-lo:#1114
       <li><div class="fact"><svg class="ico fact-ico" aria-hidden="true"><use href="#i-tag"/></svg><span class="fact-t" data-i18n="facts.price.t">Festpreis vorab</span><span class="fact-s" data-i18n="facts.price.s">ohne Anfahrtspauschale</span></div></li>
       <li><div class="fact"><svg class="ico fact-ico" aria-hidden="true"><use href="#i-pin"/></svg><span class="fact-t" data-i18n="facts.site.t">Direkt vor Ort</span><span class="fact-s" data-i18n="facts.site.s">Abschleppen meist nicht nötig</span></div></li>
     </ul>
+  </section>
+
+  <section class="section wrap vid einsatz-neu" id="einsatz-neu" aria-labelledby="einsatz-neu-h">
+    <div class="section-head">
+      <h2 id="einsatz-neu-h">Unser neuester Einsatz: Köln</h2>
+      <p class="intro">Anruf um 8:45 Uhr, gegen 10:30 Uhr war alles erledigt. Der Kunde hat uns im Internet gefunden und ist zufrieden weitergefahren.</p>
+    </div>
+    <div class="vid-box ein-box">
+      <video controls playsinline preload="metadata" poster="/einsaetze/2026-12-14-koeln.jpg" width="720" height="1280"><source src="/einsaetze/2026-12-14-koeln.mp4" type="video/mp4"></video>
+    </div>
+    <p class="ein-more"><a href="/einsaetze/">Alle Einsätze ansehen</a></p>
   </section>
 
   <section class="section wrap vid" id="video" aria-labelledby="vid-h">
