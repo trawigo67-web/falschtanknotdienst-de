@@ -202,12 +202,6 @@ def build(cfg, mode, out):
         page = page.replace("  <!--VIDEO-->\n", "").replace("  <!--/VIDEO-->\n", "")
     else:
         page = re.sub(r"  <!--VIDEO-->.*?<!--/VIDEO-->\n\n?", "", page, flags=re.S)
-    # Einsatzberichte (Blog): Videos und Vorschaubilder aus assets/einsaetze/<name>/ nach /einsaetze/media/
-    ein_dir = ROOT / "assets/einsaetze" / cfg["brand"]
-    if ein_dir.is_dir():
-        (out / "einsaetze" / "media").mkdir(parents=True, exist_ok=True)
-        for f in ein_dir.iterdir():
-            shutil.copy2(f, out / "einsaetze" / "media" / f.name)
     (out / "index.html").write_text(page, encoding="utf-8")
     # Admin-Bereich: Farbthema wählen (nicht für Suchmaschinen)
     adm = (ROOT / "src/admin.html").read_text(encoding="utf-8")
