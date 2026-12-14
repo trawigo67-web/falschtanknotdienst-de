@@ -350,7 +350,7 @@ an der nächsten sicheren Stelle anhalten, Motor abstellen, nicht erneut starten
 <p>%s steht seit seinem zwölften Lebensjahr hinter der Ladentheke. Aus dieser Zeit stammt sein wichtigster Grundsatz: Erst kommt der Kunde, dann das Geschäft.</p>
 <h2>Versicherung und Kulanz</h2>
 <p>Manche Versicherer helfen langjährigen Kunden bei einer Falschbetankung aus Kulanz. Sprechen Sie uns am Telefon darauf an, wir erklären Ihnen, wie Sie vorgehen. Mehr dazu: <a href="/versicherung/">Zahlt die Versicherung?</a></p>
-<p>Mehr dazu: <a href="/einsatzgebiet/">Einsatzgebiet</a> · <a href="/kosten/">Kosten</a> · <a href="/falsch-getankt/">Was Sie jetzt tun sollten</a></p>
+<p>Mehr dazu: <a href="/einsaetze/">Unsere Einsätze</a> · <a href="/einsatzgebiet/">Einsatzgebiet</a> · <a href="/kosten/">Kosten</a> · <a href="/falsch-getankt/">Was Sie jetzt tun sollten</a></p>
 """ % E(cfg["owner"])))
 
     import orte
@@ -397,6 +397,48 @@ an der nächsten sicheren Stelle anhalten, Motor abstellen, nicht erneut starten
 <p>Bayern: %s, zum Beispiel für München, Nürnberg, Augsburg, Regensburg und Würzburg.</p>
 <p>Sie stehen in einem anderen Bundesland? Rufen Sie die Nummer für Köln und NRW an, wir sagen Ihnen sofort, ob wir kommen können.</p>
 """ % (E(R), E(B))))
+    P += einsatz_pages()
+    return P
+
+
+# Einsatzberichte (Blog): neuester Eintrag zuerst. Kennzeichen von Kundenfahrzeugen im Video immer unkenntlich machen.
+EINSAETZE = [
+    dict(slug="2026-12-14-koeln", datum="14. Dezember 2026", iso="2026-12-14", ort="Köln",
+         short="Einsatz in Köln am 14.12.2026",
+         titel="Falsch getankt in Köln: um 8:45 Uhr angerufen, um 10:30 Uhr erledigt",
+         teaser="Unser erster Kunde, der uns im Internet gefunden hat: Anruf am Morgen, Tank vor Ort abgepumpt, Kunde zufrieden weitergefahren.",
+         video="2026-12-14-koeln",
+         text="""<p>Am Montagmorgen um 8:45 Uhr klingelte das Telefon: Ein Autofahrer aus Köln hatte falsch getankt und uns im Internet gefunden. Für uns ein besonderer Einsatz, denn er ist der erste Kunde, der über unsere Website zu uns kam.</p>
+<h2>So lief der Einsatz</h2>
+<ul>
+<li><strong>8:45 Uhr:</strong> Anruf in der Zentrale. Wir haben den Einsatz sofort organisiert und unser Team losgeschickt.</li>
+<li><strong>Vor Ort:</strong> İhsan Gerçek, unser Partner, hat den Tank direkt auf dem Parkplatz abgepumpt. Der Wagen musste nicht abgeschleppt werden.</li>
+<li><strong>Gegen 10:30 Uhr:</strong> Alles erledigt, als das Video entstand. Der Kunde konnte zufrieden weiterfahren.</li>
+</ul>
+<p>Das Kennzeichen des Kunden ist im Video unkenntlich gemacht.</p>
+<h2>Ihnen ist das auch passiert?</h2>
+<p>Motor aus lassen, nicht starten und anrufen. Alle Schritte: <a href="/falsch-getankt/">Falsch getankt: was tun?</a> · <a href="/kosten/">Kosten</a> · <a href="/einsatzgebiet/koeln/">Einsatzgebiet Köln</a></p>
+"""),
+]
+
+
+def einsatz_pages():
+    P = []
+    cards = []
+    for e in EINSAETZE:
+        cards.append('<li><a href="/einsaetze/%s/"><strong>%s</strong><span>%s · %s</span></a></li>' % (e["slug"], E(e["titel"]), E(e["datum"]), E(e["teaser"])))
+        vid = ('<figure class="pg-vid"><video controls playsinline preload="metadata" poster="/einsaetze/media/%s.jpg" width="720" height="1280">'
+               '<source src="/einsaetze/media/%s.mp4" type="video/mp4"></video><figcaption>Video vom Einsatz in %s, %s</figcaption></figure>'
+               % (e["video"], e["video"], E(e["ort"]), E(e["datum"])))
+        P.append(dict(slug="einsaetze/" + e["slug"], short=e["short"], hide=True, article=e,
+            title=e["titel"] + " | {brand}", desc=e["teaser"], h1=e["titel"],
+            lead="%s · %s" % (e["datum"], e["teaser"]), body=vid + e["text"] + '<p><a href="/einsaetze/">Alle Einsätze ansehen</a></p>'))
+    P.insert(0, dict(slug="einsaetze", short="Unsere Einsätze",
+        title="Unsere Einsätze: echte Hilfe bei Falschbetankung | {brand}",
+        desc="Einsatzberichte mit Video: So helfen wir Autofahrern, die falsch getankt haben, direkt vor Ort in Köln, Würselen und ganz NRW.",
+        h1="Unsere Einsätze",
+        lead="Hier zeigen wir, was wir jeden Tag erleben: echte Einsätze, echte Kunden. Kennzeichen machen wir unkenntlich.",
+        body='<ul class="pg-cards">\n' + "\n".join(cards) + "\n</ul>"))
     return P
 
 
@@ -437,6 +479,7 @@ body{margin:0;background:var(--paper);font-family:var(--font-body);color:var(--i
 .pg-sticky{position:fixed;inset-inline:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--surface);box-shadow:0 -8px 24px -12px rgba(0,0,0,.35);display:flex;justify-content:center}
 .pg-sticky a{flex:1;max-width:520px;text-align:center;min-height:52px;display:flex;align-items:center;justify-content:center;border-radius:var(--r-btn);
   background:var(--signal);color:var(--on-signal);font-weight:800;text-decoration:none}
+.pg-vid{margin:20px auto;max-width:420px}.pg-vid video{width:100%;height:auto;border-radius:var(--r-s);background:#000;display:block;box-shadow:var(--shadow-card)}.pg-vid figcaption{font-size:.875rem;color:var(--muted);margin-top:6px;text-align:center}
 a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 @media (min-width:700px){.pg-calls{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.pg-call{grid-template-columns:1fr;grid-template-areas:"l" "n" "w";row-gap:4px;padding:14px 16px}.pg-call-l{justify-self:start}.pg-sticky{display:none}.pg{padding-bottom:60px}}
 """
@@ -451,6 +494,9 @@ def render(cfg, p, base_css, theme, url, canon_base, display, brand_html, all_pa
     if p["slug"].startswith("einsatzgebiet/"):
         crumbs.append(("Einsatzgebiet", "/einsatzgebiet/"))
         ld_crumbs.append({"@type": "ListItem", "position": 2, "name": "Einsatzgebiet", "item": canon_base + "einsatzgebiet/"})
+    if p["slug"].startswith("einsaetze/"):
+        crumbs.append(("Unsere Einsätze", "/einsaetze/"))
+        ld_crumbs.append({"@type": "ListItem", "position": 2, "name": "Unsere Einsätze", "item": canon_base + "einsaetze/"})
     ld_crumbs.append({"@type": "ListItem", "position": len(ld_crumbs) + 1, "name": p["short"], "item": canon})
     ld = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": ld_crumbs}]
     if p.get("service_area"):
@@ -459,11 +505,20 @@ def render(cfg, p, base_css, theme, url, canon_base, display, brand_html, all_pa
                    "name": p["h1"], "url": canon, "areaServed": p["service_area"],
                    "provider": {"@type": "AutomotiveBusiness", "name": display, "url": canon_base, "telephone": r["tel"]},
                    "availableChannel": {"@type": "ServiceChannel", "servicePhone": {"@type": "ContactPoint", "telephone": r["tel"], "contactType": "emergency"}}})
+    elif p.get("article"):
+        a = p["article"]
+        ld.append({"@context": "https://schema.org", "@type": "BlogPosting", "headline": a["titel"], "datePublished": a["iso"], "url": canon,
+                   "inLanguage": "de", "image": canon_base + "einsaetze/media/%s.jpg" % a["video"],
+                   "author": {"@type": "Organization", "name": display, "url": canon_base},
+                   "publisher": {"@type": "Organization", "name": display, "url": canon_base}})
+        ld.append({"@context": "https://schema.org", "@type": "VideoObject", "name": a["titel"], "description": a["teaser"],
+                   "uploadDate": a["iso"], "thumbnailUrl": canon_base + "einsaetze/media/%s.jpg" % a["video"],
+                   "contentUrl": canon_base + "einsaetze/media/%s.mp4" % a["video"]})
     else:
         ld.append({"@context": "https://schema.org", "@type": "WebPage", "name": p["h1"], "url": canon, "inLanguage": "de",
                    "publisher": {"@type": "Organization", "name": display, "url": canon_base}})
     crumb_html = " › ".join('<a href="%s">%s</a>' % (h, E(n)) for n, h in crumbs) + " › " + E(p["short"])
-    more = "".join('<li><a href="/%s/">%s</a></li>' % (q["slug"], E(q["short"])) for q in all_pages if q["slug"] != p["slug"] and not q.get("ort"))
+    more = "".join('<li><a href="/%s/">%s</a></li>' % (q["slug"], E(q["short"])) for q in all_pages if q["slug"] != p["slug"] and not q.get("ort") and not q.get("hide"))
     sticky_tel = cfg["regions"][p["calls"][0]]["tel"] if p.get("calls") else cfg["regions"]["west"]["tel"]
     sticky_num = cfg["regions"][p["calls"][0]]["num"] if p.get("calls") else cfg["regions"]["west"]["num"]
     sticky_lbl = "Jetzt anrufen: %s" % sticky_num if p.get("calls") else "Anrufen (Köln und NRW): %s" % sticky_num
