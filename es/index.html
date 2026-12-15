@@ -630,6 +630,9 @@ svg{direction:ltr}
 .vid-play:focus-visible{outline:3px solid var(--signal);outline-offset:-6px}
 .vid-label{position:absolute;left:50%;top:calc(50% + 58px);transform:translateX(-50%);max-width:90%;padding:8px 16px;border-radius:999px;background:rgba(23,24,26,.82);color:#fff;font:700 1rem/1.2 var(--font-body);text-align:center}
 .vid-box video{position:absolute;inset:0;width:100%;height:100%;display:block;background:#17181A}
+.ein-box{max-width:340px!important;aspect-ratio:9/16!important}
+.ein-more{text-align:center;margin:14px 0 0;font-weight:700}
+.ein-more a{color:var(--link)}
 @media (min-width:641px){.vid-box{max-width:880px;aspect-ratio:16/9}}
 @media (prefers-reduced-motion:reduce){.vid-btn{transition:none}}
 
@@ -801,6 +804,18 @@ html:root[data-theme="schwarz"]{--sign:#1D2124;--sign-hi:#2E3439;--sign-lo:#1114
       <li><div class="fact"><svg class="ico fact-ico" aria-hidden="true"><use href="#i-tag"/></svg><span class="fact-t" data-i18n="facts.price.t">Precio fijo por adelantado</span><span class="fact-s" data-i18n="facts.price.s">sin gastos de desplazamiento</span></div></li>
       <li><div class="fact"><svg class="ico fact-ico" aria-hidden="true"><use href="#i-pin"/></svg><span class="fact-t" data-i18n="facts.site.t">En el mismo lugar</span><span class="fact-s" data-i18n="facts.site.s">normalmente sin grúa</span></div></li>
     </ul>
+  </section>
+
+  <section class="section wrap vid einsatz-neu" id="einsatz-neu" aria-labelledby="einsatz-neu-h">
+    <div class="section-head">
+      <h2 id="einsatz-neu-h">Our latest job: Cologne</h2>
+      <p class="intro" id="einsatz-neu-i">Call at 8:45 am, everything was done by around 10:30 am. The customer found us online and drove on happily.</p>
+    </div>
+    <div class="vid-box ein-box">
+      <video id="einsatz-neu-v" controls playsinline preload="metadata" poster="/einsaetze/2026-12-14-koeln-en.jpg" width="720" height="1280"><source src="/einsaetze/2026-12-14-koeln-en.mp4" type="video/mp4"></video>
+    </div>
+    <p class="ein-more"><a href="/einsaetze/" id="einsatz-neu-m">All jobs (in German)</a></p>
+    <script>(function(){var T={"de": {"h": "Unser neuester Einsatz: Köln", "i": "Anruf um 8:45 Uhr, gegen 10:30 Uhr war alles erledigt. Der Kunde hat uns im Internet gefunden und ist zufrieden weitergefahren.", "m": "Alle Einsätze ansehen", "v": "2026-12-14-koeln"}, "en": {"h": "Our latest job: Cologne", "i": "Call at 8:45 am, everything was done by around 10:30 am. The customer found us online and drove on happily.", "m": "All jobs (in German)", "v": "2026-12-14-koeln-en"}, "tr": {"h": "Son görevimiz: Köln", "i": "Saat 8:45'te arandık, 10:30 civarı iş bitmişti. Müşteri bizi internette buldu ve memnun şekilde yoluna devam etti.", "m": "Tüm görevler (Almanca)", "v": "2026-12-14-koeln-tr"}, "pl": {"h": "Nasza ostatnia akcja: Kolonia", "i": "Telefon o 8:45, około 10:30 wszystko było gotowe. Klient znalazł nas w internecie i odjechał zadowolony.", "m": "Wszystkie akcje (po niemiecku)", "v": "2026-12-14-koeln-pl"}, "fr": {"h": "Notre dernière intervention : Cologne", "i": "Appel à 8 h 45, tout était réglé vers 10 h 30. Le client nous a trouvés sur Internet et est reparti satisfait.", "m": "Toutes les interventions (en allemand)", "v": "2026-12-14-koeln-fr"}, "ro": {"h": "Cea mai recentă intervenție: Köln", "i": "Apel la 8:45, pe la 10:30 totul era rezolvat. Clientul ne-a găsit online și a plecat mai departe mulțumit.", "m": "Toate intervențiile (în germană)", "v": "2026-12-14-koeln-ro"}},d=document,r=d.documentElement,cur="";function u(){var l=(r.lang||"de").slice(0,2),t=T[l]||T.en;if(t.v===cur)return;var first=!cur;cur=t.v;d.getElementById("einsatz-neu-h").textContent=t.h;d.getElementById("einsatz-neu-i").textContent=t.i;d.getElementById("einsatz-neu-m").textContent=t.m;var v=d.getElementById("einsatz-neu-v");if(first&&v.querySelector("source").getAttribute("src").indexOf(t.v+".mp4")>-1)return;try{v.pause()}catch(e){}v.poster="/einsaetze/"+t.v+".jpg";v.querySelector("source").src="/einsaetze/"+t.v+".mp4";v.load()}u();if(window.MutationObserver)new MutationObserver(u).observe(r,{attributes:true,attributeFilter:["lang"]})})();</script>
   </section>
 
   <section class="section wrap vid" id="video" aria-labelledby="vid-h">
